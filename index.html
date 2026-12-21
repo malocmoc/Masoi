@@ -1,0 +1,3262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Ma Sói Biến Thể — AI Quản Trò Online</title>
+  <meta name="theme-color" content="#0b0d14" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --bg2: #111521;
+      --card: #161b29;
+      --card2: #1d2335;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #eef1f7;
+      --muted: #98a2b3;
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --violet: #8b5cf6;
+      --violet-bg: rgba(139, 92, 246, 0.16);
+      --cyan: #06b6d4;
+      --cyan-bg: rgba(6, 182, 212, 0.14);
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: radial-gradient(circle at top center, #1b1730 0%, #0b0d14 55%, #07080d 100%);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+    body { padding-bottom: env(safe-area-inset-bottom); }
+    button, input, select, textarea { font-family: inherit; }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 13, 20, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 800; font-size: 15px; letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 30px; height: 30px; border-radius: 10px;
+      background: linear-gradient(135deg, #7c3aed, #ef4444);
+      display: grid; place-items: center; font-size: 16px;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+    }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .conn-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--amber); display: inline-block;
+      box-shadow: 0 0 8px var(--amber);
+    }
+    .conn-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .conn-dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
+
+    .icon-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+
+    /* Container */
+    .main {
+      flex: 1;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card.tight { padding: 12px 14px; }
+    .card.violet {
+      background: linear-gradient(160deg, rgba(139, 92, 246, 0.16), rgba(22, 27, 41, 0.96));
+      border-color: rgba(139, 92, 246, 0.35);
+    }
+    .card.red {
+      background: linear-gradient(160deg, rgba(239, 68, 68, 0.16), rgba(22, 27, 41, 0.96));
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+    .card.green {
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.15), rgba(22, 27, 41, 0.96));
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .card.amber {
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.15), rgba(22, 27, 41, 0.96));
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .title { font-size: 20px; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .subtitle { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.5; }
+    .sec-label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted); margin: 0 0 8px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    /* Inputs & Buttons */
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 12px; font-weight: 600; color: #cbd5e1; }
+    .input, select.input {
+      width: 100%;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input:focus { border-color: var(--amber); }
+    .input.code {
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      text-align: center;
+      font-weight: 800;
+      font-size: 20px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #0b0d14;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
+    }
+    .btn-violet {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.28);
+    }
+    .btn-red {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+    }
+    .btn-green {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #041b13;
+    }
+    .btn-ghost {
+      background: var(--card2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-sm { padding: 9px 12px; font-size: 13px; border-radius: 10px; }
+    .btn-row { display: flex; gap: 8px; }
+    .btn-row > * { flex: 1; }
+
+    /* Tabs */
+    .tabs {
+      display: flex; gap: 6px;
+      background: var(--bg2);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 8px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--card2);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    /* Badges & Chips */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px;
+      background: var(--card2); color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .badge.amber { background: var(--amber-bg); color: #fcd34d; border-color: rgba(245,158,11,0.3); }
+    .badge.red { background: var(--red-bg); color: #fca5a5; border-color: rgba(239,68,68,0.3); }
+    .badge.green { background: var(--green-bg); color: #6ee7b7; border-color: rgba(16,185,129,0.3); }
+    .badge.violet { background: var(--violet-bg); color: #c4b5fd; border-color: rgba(139,92,246,0.35); }
+    .badge.cyan { background: var(--cyan-bg); color: #67e8f9; border-color: rgba(6,182,212,0.35); }
+
+    /* Player list */
+    .player-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .p-chip {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .p-chip.dead { opacity: 0.45; filter: grayscale(0.8); }
+    .p-chip.me { border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.08); }
+    .p-chip.selectable { cursor: pointer; }
+    .p-chip.selected {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.18);
+      box-shadow: 0 0 0 1px var(--amber);
+    }
+    .p-chip.selected-red {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, 0.2);
+      box-shadow: 0 0 0 1px var(--red);
+    }
+    .avatar {
+      width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, #334155, #1e293b);
+      display: grid; place-items: center;
+      font-size: 13px; font-weight: 800; color: #e2e8f0;
+    }
+    .p-info { min-width: 0; flex: 1; }
+    .p-name {
+      font-size: 13px; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .p-sub { font-size: 10px; color: var(--muted); display: flex; gap: 4px; flex-wrap: wrap; }
+
+    /* QR Box */
+    .qr-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      background: #fff; padding: 12px; border-radius: 14px;
+      width: fit-content; margin: 0 auto;
+    }
+    .qr-wrap img { width: 170px; height: 170px; display: block; border-radius: 6px; }
+    .room-code-big {
+      font-size: 32px; font-weight: 800; letter-spacing: 0.22em;
+      color: var(--amber); text-align: center;
+      margin: 4px 0;
+    }
+
+    /* Secret Role Card */
+    .role-card {
+      background: linear-gradient(145deg, #1b1630, #111521);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 16px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .role-header { display: flex; align-items: center; gap: 12px; }
+    .role-emoji {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      display: grid; place-items: center; font-size: 26px; flex-shrink: 0;
+    }
+    .role-title { font-size: 17px; font-weight: 800; margin: 0 0 2px; }
+    .role-desc { font-size: 12px; color: #cbd5e1; margin: 6px 0 0; line-height: 1.5; }
+    .stats-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+
+    /* Chat Box (AI Secret Chat & Day Chat & Wolf Chat) */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .chat-head {
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; font-weight: 700;
+    }
+    .chat-msgs {
+      max-height: 250px;
+      min-height: 130px;
+      overflow-y: auto;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      scroll-behavior: smooth;
+    }
+    .msg {
+      max-width: 88%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .msg.ai {
+      align-self: flex-start;
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-bottom-left-radius: 4px;
+    }
+    .msg.other {
+      align-self: flex-start;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+    .msg.wolf {
+      align-self: flex-start;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-bottom-left-radius: 4px;
+    }
+    .msg.me {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0b0d14;
+      font-weight: 600;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.sys {
+      align-self: center;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+      padding: 2px 6px;
+    }
+    .msg .sender { font-size: 10px; font-weight: 700; opacity: 0.75; margin-bottom: 2px; }
+    .chat-input-row {
+      display: flex; gap: 6px; padding: 8px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+    .chat-input-row input {
+      flex: 1; background: var(--bg2); border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px; padding: 9px 11px; font-size: 13px; outline: none;
+    }
+    .chat-input-row button {
+      background: var(--violet); color: #fff; border: none;
+      border-radius: 10px; padding: 0 14px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+
+    /* Quick-action pills */
+    .pill-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pill {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill:active { transform: scale(0.95); }
+    .pill.selected { background: var(--amber); color: #0b0d14; border-color: var(--amber); }
+    .pill.danger { background: var(--red-bg); color: #fca5a5; border-color: rgba(239,68,68,0.4); }
+    .pill.good { background: var(--green-bg); color: #6ee7b7; border-color: rgba(16,185,129,0.4); }
+
+    /* Timer */
+    .timer {
+      font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em; color: var(--amber); text-align: center;
+    }
+
+    /* Phase Banner */
+    .phase-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .phase-banner.night {
+      background: linear-gradient(90deg, rgba(88, 28, 135, 0.35), rgba(15, 23, 42, 0.95));
+      border-color: rgba(139, 92, 246, 0.4);
+    }
+    .phase-banner.day {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), rgba(22, 27, 41, 0.95));
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    .phase-banner.qa {
+      background: linear-gradient(90deg, rgba(6, 182, 212, 0.22), rgba(22, 27, 41, 0.95));
+      border-color: rgba(6, 182, 212, 0.35);
+    }
+
+    /* Modal / Drawer */
+    .overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .overlay.open { display: flex; }
+    .drawer {
+      width: 100%; max-width: 520px; max-height: 86dvh;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 16px;
+      overflow-y: auto;
+      animation: slideUp 0.22s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0.5; } to { transform: translateY(0); opacity: 1; } }
+
+    .rule-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .rule-item b { color: #fde68a; }
+
+    /* Toast */
+    .toast {
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
+      z-index: 200;
+      background: #1f2937; color: #fff;
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 9px 15px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      display: none; max-width: 92vw; text-align: center;
+    }
+    .toast.show { display: block; animation: fadePop 0.2s ease; }
+    @keyframes fadePop { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+    /* Vote progress bar */
+    .vote-bar {
+      height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08);
+      overflow: hidden; margin-top: 6px;
+    }
+    .vote-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #ef4444); transition: width 0.25s; }
+
+    .hidden { display: none !important; }
+    .divider { height: 1px; background: var(--border); margin: 12px 0; }
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+    .center { text-align: center; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mb-2 { margin-bottom: 8px; }
+    .switch-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 0; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .switch-row:last-child { border-bottom: none; }
+    .toggle {
+      width: 42px; height: 24px; border-radius: 999px;
+      background: #334155; position: relative; cursor: pointer;
+      transition: background 0.2s; flex-shrink: 0;
+    }
+    .toggle.on { background: var(--green); }
+    .toggle::after {
+      content: ''; position: absolute; width: 18px; height: 18px;
+      border-radius: 50%; background: #fff; top: 3px; left: 3px;
+      transition: left 0.2s;
+    }
+    .toggle.on::after { left: 21px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🐺</div>
+        <div>
+          <div>Ma Sói Biến Thể</div>
+          <div style="font-size:10px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:4px;">
+            <span class="conn-dot" id="connDot"></span>
+            <span id="connText">Đang kết nối...</span>
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnSound" title="Âm thanh / rung">🔔</button>
+        <button class="icon-btn" id="btnRules">📜 Luật</button>
+        <button class="icon-btn hidden" id="btnLeave">Thoát</button>
+      </div>
+    </header>
+
+    <main class="main" id="appMain">
+      <!-- Views rendered dynamically -->
+    </main>
+  </div>
+
+  <!-- Rules Modal -->
+  <div class="overlay" id="rulesModal">
+    <div class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div class="title" style="margin:0;font-size:17px;">📜 Luật Chơi & Thẻ Chức Năng</div>
+        <button class="icon-btn" id="closeRules">✕ Đóng</button>
+      </div>
+      <div class="tabs mb-2" id="rulesTabs">
+        <button class="tab active" data-rtab="roles">Nhân vật</button>
+        <button class="tab" data-rtab="cards">9 Thẻ CN</button>
+        <button class="tab" data-rtab="qa">11 Câu hỏi</button>
+      </div>
+      <div id="rulesBody"></div>
+    </div>
+  </div>
+
+  <!-- Host Settings Modal -->
+  <div class="overlay" id="advModal">
+    <div class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div class="title" style="margin:0;font-size:17px;">⚙️ Tùy chọn AI nâng cao</div>
+        <button class="icon-btn" id="closeAdv">✕ Đóng</button>
+      </div>
+      <p class="subtitle mb-2">
+        Mặc định game đã có sẵn <b>AI Quản Trò Tự Động</b> miễn phí để dẫn chuyện & chat bí mật ban đêm mà không cần API Key.
+        Nếu bạn muốn AI trò chuyện tự do kiểu LLM bằng khóa cá nhân, dán Gemini API Key bên dưới (chỉ lưu tạm trên máy của bạn, <b>không gửi lên Firebase</b>).
+      </p>
+      <div class="field">
+        <label>Gemini API Key (không bắt buộc)</label>
+        <input class="input" id="advGeminiKey" type="password" placeholder="AIza... (để trống nếu dùng AI tự động)" />
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-violet btn-sm" id="saveAdvKey">💾 Lưu trên máy này</button>
+        <button class="btn btn-ghost btn-sm" id="clearAdvKey">Xóa key</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Firebase Compat SDK v10 -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // =========================================================================
+    // 1. CẤU HÌNH FIREBASE REALTIME DATABASE (ĐÃ GẮN SẴN CHO DỰ ÁN MASOI)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyAl2-ZNEFzmxisrW3jou7FaXYnVb2TPgs8",
+      authDomain: "masoi-3cb9f.firebaseapp.com",
+      databaseURL: "https://masoi-3cb9f-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "masoi-3cb9f",
+      storageBucket: "masoi-3cb9f.firebasestorage.app",
+      messagingSenderId: "100044253493",
+      appId: "1:100044253493:web:297d1070d78b46e853447c",
+      measurementId: "G-66YJ8775DG"
+    };
+
+    let db = null;
+    let firebaseReady = false;
+    try {
+      if (typeof firebase !== 'undefined') {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.database();
+        firebaseReady = true;
+      }
+    } catch (e) {
+      console.error('Firebase init error:', e);
+    }
+
+    // =========================================================================
+    // 2. DỮ LIỆU LUẬT CHƠI (CHUẨN 100% THEO THIẾT KẾ)
+    // =========================================================================
+    const ROLES = {
+      soi: {
+        id: 'soi', name: 'Sói', emoji: '🐺', faction: 'wolf', factionName: 'Phe Sói',
+        desc: 'Đêm thức dậy cắn 1 người. Bàn 5–6 người: 1 Sói (2 mạng). Bàn 10+: 2 Sói, khi còn 1 con sẽ nhận "Huyết nộ" +1 mạng ẩn.'
+      },
+      dan: {
+        id: 'dan', name: 'Dân Thường', emoji: '🧑‍🌾', faction: 'village', factionName: 'Phe Dân Làng',
+        desc: 'Không có kỹ năng ban đêm. Nhiệm vụ: suy luận từ Vấn Đáp, bảo vệ đồng đội và bỏ phiếu treo cổ Sói.'
+      },
+      tien_tri: {
+        id: 'tien_tri', name: 'Tiên Tri', emoji: '🔮', faction: 'village', factionName: 'Phe Dân Làng',
+        desc: 'Mỗi đêm soi 1 người để biết có thuộc Phe Sói không. Giới hạn: 2 lần (5–6p), 3 lần (7–9p), 4 lần (10–15p), 5 lần (16–20p).'
+      },
+      bao_ve: {
+        id: 'bao_ve', name: 'Bảo Vệ', emoji: '🛡️', faction: 'village', factionName: 'Phe Dân Làng',
+        desc: 'Che chở khỏi Sói cắn (1 người bàn 5–9, 2 người bàn 10+). Nội tại phản đòn: bị giết đêm sẽ kéo kẻ giết đi cùng (-1 mạng).'
+      },
+      phu_thuy: {
+        id: 'phu_thuy', name: 'Phù Thủy', emoji: '🧙‍♀️', faction: 'village', factionName: 'Phe Dân Làng',
+        desc: 'Bàn 5–9: 1 Cứu + 1 Giết; bàn 10+: 2 Cứu + 2 Giết. Bình Cứu tự cứu được chính mình kể cả khi bị treo cổ ban ngày!'
+      },
+      gia_lang: {
+        id: 'gia_lang', name: 'Già Làng', emoji: '👴', faction: 'village', factionName: 'Phe Dân Làng',
+        desc: 'Có 2 mạng trước Sói cắn. Chết ngay nếu bị treo cổ hoặc dính bình Giết của Phù Thủy.'
+      },
+      muc_su: {
+        id: 'muc_su', name: 'Mục Sư', emoji: '✝️', faction: 'village', factionName: 'Phe Dân Làng',
+        desc: 'Mỗi đêm chọn 2 người để biết họ CÙNG PHE hay KHÁC PHE.'
+      },
+      phan_boi: {
+        id: 'phan_boi', name: 'Kẻ Mưu Mô', emoji: '🗡️', faction: 'traitor', factionName: 'Phe Độc Lập',
+        desc: 'Không có kỹ năng đêm. Thắng NGAY LẬP TỨC khi trên bàn chỉ còn bạn + 2 người bất kỳ (tổng cộng 3 người sống).'
+      },
+      bong_ma: {
+        id: 'bong_ma', name: 'Bóng Ma Thay Thế', emoji: '👻', faction: 'ghost', factionName: 'Trung Lập',
+        desc: 'Khi 1 trong 2 phe (Sói hoặc Dân) vừa bị tuyệt diệt, bạn bí mật thế chỗ biến thành phe đó để trận đấu tiếp tục.'
+      },
+      ke_dien: {
+        id: 'ke_dien', name: 'Kẻ Điên', emoji: '🤡', faction: 'jester', factionName: 'Phe Độc Lập',
+        desc: 'Thắng NGAY LẬP TỨC nếu bạn bị làng bỏ phiếu treo cổ vào ban ngày.'
+      }
+    };
+
+    const SPECIAL_CARDS = {
+      noi_doi: { id: 'noi_doi', name: 'Thẻ Nói Dối', emoji: '🎭', desc: 'Kích hoạt vào đêm trước phiên Vấn Đáp để được quyền trả lời sai sự thật.' },
+      bao_ho: { id: 'bao_ho', name: 'Thẻ Bảo Hộ', emoji: '🔰', desc: 'Bảo vệ bản thân hoặc 1 người khỏi chết trong 1 lượt (đêm hoặc ban ngày).' },
+      hoi_sinh: { id: 'hoi_sinh', name: 'Thẻ Hồi Sinh', emoji: '💖', desc: 'Cho phép sống lại 1 lần ngay sau khi bị loại.' },
+      mien_van_dap: { id: 'mien_van_dap', name: 'Thẻ Miễn Vấn Đáp', emoji: '🤐', desc: 'Dùng trong phiên Vấn Đáp để từ chối trả lời mà không phạm luật.' },
+      chuyen_huong: { id: 'chuyen_huong', name: 'Thẻ Chuyển Hướng', emoji: '↪️', desc: 'Đẩy câu hỏi Vấn Đáp của mình sang bắt người khác trả lời thay.' },
+      ep_su_that: { id: 'ep_su_that', name: 'Thẻ Ép Sự Thật', emoji: '⚖️', desc: 'Dùng ban ngày (phiên Vấn Đáp) để vô hiệu hóa Thẻ Nói Dối của 1 người.' },
+      phieu_doi: { id: 'phieu_doi', name: 'Thẻ Phiếu Đôi', emoji: '✌️', desc: 'Phiếu bầu treo cổ của bạn trong lượt đó được tính là 2 phiếu.' },
+      soi_len: { id: 'soi_len', name: 'Thẻ Soi Lén', emoji: '👁️', desc: 'Xem lại 1 lá bài vai trò của người đã chết vào ban đêm.' },
+      di_chuc: { id: 'di_chuc', name: 'Thẻ Di Chúc', emoji: '📜', desc: 'Khi bị chết, chỉ định 1 người cấm dùng Thẻ Chức Năng vào ngày hôm sau.' }
+    };
+
+    const QUESTION_CARDS = [
+      'Bạn có thuộc phe Dân Làng không?',
+      'Bạn có khả năng làm chết người khác vào ban đêm không?',
+      'Bạn có hành động gì trong lúc mọi người đang nhắm mắt không?',
+      'Bạn có biết vai trò của bất kỳ ai khác ngoài bản thân không?',
+      'Số lần sử dụng chức năng của bạn còn lại nhiều hơn 1 không?',
+      'Nếu hiện tại bị chết ngay lập tức, bạn có thể kéo theo hoặc gây hại cho ai không?',
+      'Mục tiêu chiến thắng của bạn có giống với đa số người đang ngồi đây không?',
+      'Bạn có đang giữ bí mật nào về số mạng của bản thân không?',
+      'Đêm vừa rồi, bạn có tác động chức năng lên bản thân mình không?',
+      'Bạn có đang sở hữu Thẻ Chức Năng đặc biệt nào trên tay không?',
+      'Tính đến hiện tại, bạn có nghi ngờ người ngồi bên tay trái bạn là Sói không?'
+    ];
+
+    const BOT_NAMES = ['Minh', 'Lan', 'Huy', 'Trang', 'Bảo', 'Vy', 'Khoa', 'Thảo', 'Nam', 'My', 'Đức', 'Nhi', 'Tùng', 'An', 'Linh', 'Phát', 'Quỳnh', 'Hải', 'Tú', 'Kiên'];
+
+    // =========================================================================
+    // 3. TRẠNG THÁI CỤC BỘ & STORAGE
+    // =========================================================================
+    const STORE_KEY = 'masoi_bien_the_v1';
+    function loadStore() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; }
+    }
+    function saveStore(patch) {
+      const next = Object.assign(loadStore(), patch);
+      localStorage.setItem(STORE_KEY, JSON.stringify(next));
+      return next;
+    }
+    const store = loadStore();
+    if (!store.playerId) {
+      store.playerId = 'p_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+      saveStore({ playerId: store.playerId });
+    }
+
+    const state = {
+      myId: store.playerId,
+      myName: store.lastName || '',
+      roomCode: null,
+      room: null,
+      roomRef: null,
+      landingTab: 'create',
+      nightSubTab: 'ai', // 'ai' | 'wolves'
+      showRole: true,
+      soundOn: store.soundOn !== false,
+      firebaseError: null,
+      advancing: false,
+      botTimer: null,
+      dayTick: null,
+      lastPhaseKey: '',
+      // temp local selections
+      selProtect: [],
+      selPriest: [],
+      selSeer: null,
+      selWolf: null,
+      selCardProtect: null,
+      selPeekDead: null,
+      selRedirectTarget: null,
+      selDoubleVote: false,
+      selDayVote: null,
+      selWitchKill: null,
+      truthMode: false
+    };
+
+    // URL auto room code
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlRoom = (urlParams.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+    if (urlRoom) state.landingTab = 'join';
+
+    // =========================================================================
+    // 4. TIỆN ÍCH CHUNG (SOUND, TOAST, FORMAT, ROLE BUILDER)
+    // =========================================================================
+    function showToast(msg, dur = 2600) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), dur);
+    }
+
+    function ping(type = 'turn') {
+      if (!state.soundOn) return;
+      try {
+        if (navigator.vibrate) navigator.vibrate(type === 'alert' ? [120, 60, 120] : 80);
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.connect(g); g.connect(ctx.destination);
+        o.type = type === 'night' ? 'sine' : 'triangle';
+        o.frequency.value = type === 'night' ? 392 : type === 'alert' ? 620 : 523;
+        g.gain.setValueAtTime(0.08, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+        o.start(); o.stop(ctx.currentTime + 0.3);
+      } catch {}
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function genRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = '';
+      for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getPlayersArr(room) {
+      const obj = (room && room.players) || {};
+      return Object.values(obj).sort((a, b) => (a.seat || 0) - (b.seat || 0));
+    }
+
+    function getAlive(room) {
+      return getPlayersArr(room).filter(p => p.alive);
+    }
+
+    function getDead(room) {
+      return getPlayersArr(room).filter(p => !p.alive);
+    }
+
+    function getMe(room) {
+      return (room && room.players && room.players[state.myId]) || null;
+    }
+
+    function isHost(room) {
+      return room && room.meta && room.meta.hostId === state.myId;
+    }
+
+    function canUseCard(p, round) {
+      if (!p || !p.alive || !p.card || p.cardUsed) return false;
+      if (p.bannedCardUntilRound && p.bannedCardUntilRound === round) return false;
+      return true;
+    }
+
+    function getShareUrl(code) {
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        return window.location.origin + window.location.pathname + '?room=' + code;
+      }
+      return 'Mã phòng: ' + code;
+    }
+
+    function copyText(txt, okMsg = 'Đã sao chép!') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(okMsg)).catch(() => fallbackCopy(txt, okMsg));
+      } else {
+        fallbackCopy(txt, okMsg);
+      }
+    }
+    function fallbackCopy(txt, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(okMsg); } catch { showToast('Không thể copy tự động'); }
+      ta.remove();
+    }
+
+    function buildRoleList(count, settings) {
+      const list = [];
+      const enableTraitor = settings.enableTraitor !== false;
+      const enableGhost = settings.enableGhost !== false;
+
+      if (count <= 6) {
+        list.push('soi', 'tien_tri', 'bao_ve', 'phu_thuy');
+        if (count >= 6 && enableGhost) list.push('bong_ma');
+        while (list.length < count) list.push('dan');
+      } else if (count <= 9) {
+        list.push('soi', 'tien_tri', 'bao_ve', 'phu_thuy');
+        if (enableTraitor) list.push('phan_boi');
+        if (count >= 8 && enableGhost) list.push('bong_ma');
+        if (count >= 9) list.push('soi');
+        while (list.length < count) list.push('dan');
+      } else if (count <= 11) {
+        list.push('soi', 'soi', 'tien_tri', 'bao_ve', 'phu_thuy');
+        if (enableTraitor) list.push('phan_boi');
+        if (enableGhost) list.push('bong_ma');
+        while (list.length < count) list.push('dan');
+      } else {
+        const wolfCount = count >= 17 ? 4 : count >= 14 ? 3 : 2;
+        for (let i = 0; i < wolfCount; i++) list.push('soi');
+        list.push('tien_tri', 'bao_ve', 'phu_thuy', 'gia_lang', 'muc_su', 'ke_dien');
+        if (enableTraitor) list.push('phan_boi');
+        if (enableGhost) list.push('bong_ma');
+        while (list.length < count) list.push('dan');
+      }
+      return shuffle(list);
+    }
+
+    function initPlayerProps(role, totalPlayers) {
+      const wolfTotal = totalPlayers <= 8 ? 1 : (totalPlayers <= 13 ? 2 : totalPlayers <= 16 ? 3 : 4);
+      const p = {
+        alive: true,
+        role,
+        faction: ROLES[role].faction,
+        lives: 1,
+        originalLives: 1,
+        maxProtect: totalPlayers >= 10 ? 2 : 1,
+        seerCharges: 0,
+        savePotions: 0,
+        killPotions: 0,
+        frenzyActive: false,
+        frenzyUsed: false,
+        cardUsed: false,
+        lieActiveTomorrow: false,
+        bannedCardUntilRound: 0
+      };
+      if (role === 'soi' && totalPlayers <= 8) { p.lives = 2; p.originalLives = 2; }
+      if (role === 'gia_lang') { p.lives = 2; p.originalLives = 2; }
+      if (role === 'tien_tri') p.seerCharges = totalPlayers <= 6 ? 2 : totalPlayers <= 9 ? 3 : totalPlayers <= 15 ? 4 : 5;
+      if (role === 'phu_thuy') {
+        p.savePotions = totalPlayers >= 10 ? 2 : 1;
+        p.killPotions = totalPlayers >= 10 ? 2 : 1;
+      }
+      return p;
+    }
+
+    // =========================================================================
+    // 5. FIREBASE CONNECTION & ERROR HANDLING
+    // =========================================================================
+    function setConn(status, text) {
+      const dot = document.getElementById('connDot');
+      const lbl = document.getElementById('connText');
+      dot.className = 'conn-dot ' + (status === 'ok' ? 'ok' : status === 'err' ? 'err' : '');
+      lbl.textContent = text;
+    }
+
+    function handleDbError(err) {
+      console.error('Firebase error:', err);
+      const msg = (err && (err.code || err.message || String(err))) || 'Lỗi không xác định';
+      if (msg.toLowerCase().includes('permission')) {
+        state.firebaseError = 'Firebase bị chặn quyền ghi! Hãy vào Realtime Database → tab Rules trên Firebase và đặt ".read": true, ".write": true rồi tải lại.';
+        setConn('err', 'Lỗi Rules Firebase');
+      } else {
+        state.firebaseError = 'Lỗi kết nối Firebase: ' + msg;
+        setConn('err', 'Lỗi kết nối');
+      }
+      showToast('⚠️ ' + state.firebaseError, 4500);
+      render();
+    }
+
+    if (firebaseReady) {
+      db.ref('.info/connected').on('value', (snap) => {
+        if (snap.val() === true) setConn('ok', 'Online · Sẵn sàng');
+        else setConn('wait', 'Đang kết nối...');
+      });
+    } else {
+      setConn('err', 'Không tải được Firebase');
+    }
+
+    // =========================================================================
+    // 6. AI QUẢN TRÒ BÍ MẬT (TỰ ĐỘNG + TÙY CHỌN GEMINI API KEY TRÊN MÁY)
+    // =========================================================================
+    function pushAI(roomCode, pid, text) {
+      return db.ref(`rooms/${roomCode}/chats/ai_${pid}`).push({
+        from: 'ai', text, ts: Date.now()
+      }).catch(() => {});
+    }
+    function pushUserAI(roomCode, pid, text) {
+      return db.ref(`rooms/${roomCode}/chats/ai_${pid}`).push({
+        from: 'user', text, ts: Date.now()
+      }).catch(() => {});
+    }
+    function pushSysEvent(roomCode, round, phase, text) {
+      return db.ref(`rooms/${roomCode}/events`).push({ round, phase, text, ts: Date.now() }).catch(() => {});
+    }
+    function pushDayChat(roomCode, senderId, name, text, sys = false) {
+      return db.ref(`rooms/${roomCode}/chats/day`).push({ senderId, name, text, sys, ts: Date.now() }).catch(() => {});
+    }
+    function pushWolfChat(roomCode, senderId, name, text) {
+      return db.ref(`rooms/${roomCode}/chats/wolves`).push({ senderId, name, text, ts: Date.now() }).catch(() => {});
+    }
+
+    async function callOptionalGemini(promptText, roleInfo) {
+      const key = (loadStore().geminiKey || '').trim();
+      if (!key) return null;
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [{
+                text: `Bạn là Quản Trò AI huyền bí trong game Ma Sói biến thể tiếng Việt. Đang trò chuyện bí mật 1-1 vào ban đêm với người chơi có vai trò "${roleInfo}". Trả lời ngắn gọn (1-2 câu), tự nhiên, KHÔNG bao giờ tiết lộ vai trò người khác. Tin nhắn người chơi: "${promptText}"`
+              }]
+            }]
+          })
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+      } catch {
+        return null;
+      }
+    }
+
+    function smartAIReply(room, me, rawText) {
+      const t = rawText.trim().toLowerCase();
+      const alive = getAlive(room);
+      const rInfo = ROLES[me.role];
+      const round = room.meta.round || 1;
+      const phase = room.meta.phase;
+
+      // Direct intent checks
+      if (t.includes('luật') || t.includes('chức năng') || t.includes('mình là ai') || t.includes('vai')) {
+        return `Vai trò bí mật của bạn là ${rInfo.emoji} ${rInfo.name} (${rInfo.factionName}). ${rInfo.desc}`;
+      }
+      if (t.includes('mạng') || t.includes('máu')) {
+        const lifeNote = me.frenzyActive ? ' (đang có Huyết nộ +1 mạng ẩn!)' : '';
+        return `Hiện bạn đang có ${me.lives || 1} mạng${lifeNote}. Đừng để ai biết nhé!`;
+      }
+      if (t.includes('thẻ') || t.includes('bình')) {
+        const c = me.card && !me.cardUsed ? SPECIAL_CARDS[me.card].name : 'không còn thẻ dùng 1 lần';
+        let extra = '';
+        if (me.role === 'phu_thuy') extra = ` Còn ${me.savePotions} bình Cứu và ${me.killPotions} bình Giết.`;
+        if (me.role === 'tien_tri') extra = ` Còn ${me.seerCharges} lượt soi.`;
+        return `Trên tay bạn: ${c}.${extra}`;
+      }
+      if (t.includes('gợi ý') || t.includes('nghi') || t.includes('ai là sói')) {
+        const pool = alive.filter(p => p.id !== me.id);
+        const pick = pool.length ? pool[Math.floor(Math.random() * pool.length)].name : 'một ai đó';
+        return `Trời tối mịt rồi, mình không thể tiết lộ phe ai đâu... Nhưng thử quan sát kỹ cách "${pick}" trả lời ở phiên Vấn Đáp sắp tới nhé 👀.`;
+      }
+      if (t.includes('bỏ qua') || t.includes('skip') || t.includes('khong') || t.includes('không dùng')) {
+        if (phase === 'night_lie' && needsLiePrompt(room, me)) {
+          submitLieChoice(false);
+          return 'Rõ rồi, bạn giữ lại Thẻ Nói Dối cho lần sau nhé!';
+        }
+        if (phase === 'night_witch' && me.role === 'phu_thuy') {
+          submitWitchAction(false, null);
+          return 'Bạn đã chọn giữ lại cả 2 loại bình trong đêm nay. Nhắm mắt ngủ tiếp nhé!';
+        }
+        if (phase === 'night_actions' && ['tien_tri', 'bao_ve', 'muc_su'].includes(me.role)) {
+          submitSkipNightAction();
+          return 'Đã ghi nhận bỏ qua hành động đêm nay. Ngủ ngon nhé!';
+        }
+      }
+
+      // Check if user typed a player's name during their active night turn
+      const matched = alive.find(p => t.includes(p.name.toLowerCase()) && p.name.length >= 2);
+      if (matched) {
+        if (phase === 'night_actions' && me.role === 'soi' && matched.id !== me.id) {
+          submitWolfVote(matched.id);
+          return `🩸 Đã ghi nhận bạn muốn nhắm vào ${matched.name}. Nếu bầy còn con Sói khác, hãy thống nhất trong tab Bầy Sói nhé!`;
+        }
+        if (phase === 'night_actions' && me.role === 'tien_tri' && me.seerCharges > 0 && matched.id !== me.id) {
+          submitSeerCheck(matched.id);
+          return `Đang chiếu quả cầu pha lê lên ${matched.name}...`;
+        }
+        if (phase === 'night_actions' && me.role === 'bao_ve') {
+          return `Bạn muốn bảo vệ ${matched.name}? Nhấn vào tên ${matched.name} trên danh sách nút bấm bên dưới để xác nhận nhé!`;
+        }
+        if (phase === 'night_witch' && me.role === 'phu_thuy' && me.killPotions > 0 && matched.id !== me.id) {
+          return `Bạn muốn ném bình Giết vào ${matched.name}? Bấm nút xác nhận bên dưới cho chắc tay nhé!`;
+        }
+      }
+
+      if (t.includes('chào') || t.includes('hello') || t.includes('hi') || t.includes('ê')) {
+        return `Chào ${me.name}! Đêm thứ ${round} yên tĩnh lắm, chỉ có chúng ta nói chuyện thôi. Cần hỏi luật hay chọn mục tiêu thì nhắn mình nhé!`;
+      }
+
+      const fallbacks = [
+        `Mình đã nghe rõ, ${me.name}. Dùng các nút chọn nhanh bên dưới để khóa hành động bí mật cho chắc ăn nhé!`,
+        `Im lặng là vàng trong màn đêm... Bạn cần xem lại luật vai ${rInfo.name} hay số bình/lượt còn lại không?`,
+        `Mình giữ kín chuyện giữa chúng ta rồi đó 🤫. Cứ nhắn tên người bạn để ý hoặc chọn nút xác nhận nhé!`
+      ];
+      return fallbacks[Math.floor(Math.random() * fallbacks.length)];
+    }
+
+    async function handleSendAIChat() {
+      const inp = document.getElementById('aiChatInput');
+      if (!inp || !state.room) return;
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      const me = getMe(state.room);
+      if (!me) return;
+      await pushUserAI(state.roomCode, me.id, text);
+      const localReply = smartAIReply(state.room, me, text);
+      // If user configured optional Gemini Key and smartAIReply is just a generic reply, try Gemini
+      const geminiKey = (loadStore().geminiKey || '').trim();
+      if (geminiKey && !text.toLowerCase().includes('bỏ qua') && !text.toLowerCase().includes('skip')) {
+        const aiText = await callOptionalGemini(text, ROLES[me.role]?.name || 'Người chơi');
+        await pushAI(state.roomCode, me.id, aiText || localReply);
+      } else {
+        setTimeout(() => pushAI(state.roomCode, me.id, localReply), 320);
+      }
+    }
+
+    // =========================================================================
+    // 7. PHÒNG CHƠI: TẠO / VÀO / THÊM BOT / RỜI PHÒNG
+    // =========================================================================
+    function bindRoom(code) {
+      if (state.roomRef) state.roomRef.off();
+      state.roomCode = code;
+      saveStore({ lastRoom: code });
+      state.roomRef = db.ref(`rooms/${code}`);
+      state.roomRef.on('value', (snap) => {
+        const val = snap.val();
+        if (!val) {
+          showToast('Phòng không tồn tại hoặc đã đóng.');
+          leaveRoom();
+          return;
+        }
+        state.room = val;
+        onRoomUpdated(val);
+      }, handleDbError);
+    }
+
+    async function createRoom() {
+      if (!firebaseReady) return showToast('Firebase chưa sẵn sàng!');
+      const name = (document.getElementById('inpNameCreate')?.value || state.myName || '').trim();
+      if (!name) return showToast('Nhập tên của bạn trước nhé!');
+      state.myName = name;
+      saveStore({ lastName: name });
+      const code = genRoomCode();
+      const now = Date.now();
+      const roomObj = {
+        meta: {
+          code,
+          hostId: state.myId,
+          status: 'lobby',
+          phase: 'lobby',
+          round: 0,
+          isQADay: false,
+          createdAt: now,
+          settings: {
+            cardsPerPlayer: 1,
+            qaEvery: 2,
+            discussionSec: 300,
+            enableTraitor: true,
+            enableGhost: true
+          }
+        },
+        players: {
+          [state.myId]: {
+            id: state.myId,
+            name,
+            seat: 1,
+            isBot: false,
+            alive: true,
+            joinedAt: now
+          }
+        },
+        chats: {
+          lobby: {
+            sys0: { senderId: 'sys', name: 'AI Quản Trò', text: `Chào mừng ${name} đến phòng ${code}! Đợi ít nhất 5 người (hoặc bấm "Thêm Bot test") rồi bắt đầu nhé.`, sys: true, ts: now }
+          }
+        }
+      };
+      try {
+        await db.ref(`rooms/${code}`).set(roomObj);
+        state.firebaseError = null;
+        bindRoom(code);
+        showToast(`Đã tạo phòng ${code}!`);
+      } catch (err) {
+        handleDbError(err);
+      }
+    }
+
+    async function joinRoom(customCode) {
+      if (!firebaseReady) return showToast('Firebase chưa sẵn sàng!');
+      const name = (document.getElementById('inpNameJoin')?.value || state.myName || '').trim();
+      const code = (customCode || document.getElementById('inpRoomCode')?.value || '').toUpperCase().trim();
+      if (!name) return showToast('Nhập tên của bạn trước nhé!');
+      if (code.length !== 4) return showToast('Mã phòng gồm 4 ký tự!');
+      state.myName = name;
+      saveStore({ lastName: name });
+      try {
+        const snap = await db.ref(`rooms/${code}`).once('value');
+        const room = snap.val();
+        if (!room) return showToast(`Không tìm thấy phòng "${code}"!`);
+        const existing = room.players && room.players[state.myId];
+        if (!existing && room.meta.status !== 'lobby') {
+          return showToast('Phòng này đang chơi dở rồi, không vào thêm được!');
+        }
+        const players = getPlayersArr(room);
+        if (!existing && players.length >= 20) {
+          return showToast('Phòng đã đủ tối đa 20 người!');
+        }
+        if (!existing) {
+          const seat = players.length ? Math.max(...players.map(p => p.seat || 0)) + 1 : 1;
+          await db.ref(`rooms/${code}/players/${state.myId}`).set({
+            id: state.myId, name, seat, isBot: false, alive: true, joinedAt: Date.now()
+          });
+          await db.ref(`rooms/${code}/chats/lobby`).push({
+            senderId: 'sys', name: 'AI Quản Trò', text: `${name} vừa vào phòng!`, sys: true, ts: Date.now()
+          });
+        } else {
+          await db.ref(`rooms/${code}/players/${state.myId}/name`).set(name);
+        }
+        state.firebaseError = null;
+        bindRoom(code);
+      } catch (err) {
+        handleDbError(err);
+      }
+    }
+
+    function leaveRoom() {
+      if (state.roomRef) state.roomRef.off();
+      state.roomRef = null;
+      state.roomCode = null;
+      state.room = null;
+      state.lastPhaseKey = '';
+      clearTimeout(state.botTimer);
+      clearInterval(state.dayTick);
+      saveStore({ lastRoom: '' });
+      render();
+    }
+
+    async function addBot() {
+      if (!state.room || !isHost(state.room)) return;
+      const players = getPlayersArr(state.room);
+      if (players.length >= 20) return showToast('Tối đa 20 người chơi!');
+      const usedNames = new Set(players.map(p => p.name));
+      const freeName = BOT_NAMES.find(n => !usedNames.has(n)) || `Bot ${players.length + 1}`;
+      const botId = 'bot_' + Math.random().toString(36).slice(2, 8);
+      const seat = players.length ? Math.max(...players.map(p => p.seat || 0)) + 1 : 1;
+      await db.ref(`rooms/${state.roomCode}/players/${botId}`).set({
+        id: botId, name: freeName + ' (AI)', seat, isBot: true, alive: true, joinedAt: Date.now()
+      }).catch(handleDbError);
+    }
+
+    async function removePlayer(pid) {
+      if (!state.room || !isHost(state.room)) return;
+      if (pid === state.myId) return;
+      await db.ref(`rooms/${state.roomCode}/players/${pid}`).remove().catch(handleDbError);
+    }
+
+    async function updateSetting(key, val) {
+      if (!state.room || !isHost(state.room)) return;
+      await db.ref(`rooms/${state.roomCode}/meta/settings/${key}`).set(val).catch(handleDbError);
+    }
+
+    // =========================================================================
+    // 8. BẮT ĐẦU VÁN CHƠI & PHÁT BÀI
+    // =========================================================================
+    async function startGame() {
+      const room = state.room;
+      if (!room || !isHost(room)) return;
+      const players = getPlayersArr(room);
+      if (players.length < 5) return showToast('Cần tối thiểu 5 người chơi (có thể bấm "Thêm Bot test" để chơi thử)!');
+      const settings = room.meta.settings || {};
+      const roles = buildRoleList(players.length, settings);
+      const cardKeys = shuffle(Object.keys(SPECIAL_CARDS));
+      const cardsPerPlayer = Number(settings.cardsPerPlayer ?? 1);
+
+      const updates = {};
+      players.forEach((p, idx) => {
+        const r = roles[idx];
+        const props = initPlayerProps(r, players.length);
+        const card = cardsPerPlayer > 0 ? cardKeys[idx % cardKeys.length] : null;
+        updates[`players/${p.id}`] = Object.assign({}, p, props, { card });
+        updates[`chats/ai_${p.id}`] = {
+          init0: {
+            from: 'ai',
+            text: `Chào ${p.name}! 🌙 Vai trò bí mật của bạn ván này là ${ROLES[r].emoji} ${ROLES[r].name} (${ROLES[r].factionName}). ${ROLES[r].desc}` +
+                  (card ? `\n🃏 Thẻ Chức Năng bạn đang giữ: ${SPECIAL_CARDS[card].emoji} ${SPECIAL_CARDS[card].name} — ${SPECIAL_CARDS[card].desc}` : ''),
+            ts: Date.now()
+          }
+        };
+      });
+
+      updates['chats/wolves'] = null;
+      updates['chats/day'] = {
+        sys0: { senderId: 'sys', name: 'AI Quản Trò', text: `Ván chơi bắt đầu với ${players.length} người! Đêm đầu tiên buông xuống...`, sys: true, ts: Date.now() }
+      };
+      updates['events'] = {
+        e0: { round: 1, phase: 'night', text: `Bắt đầu ván với ${players.length} người chơi.`, ts: Date.now() }
+      };
+      updates['night'] = { log: [], lieDone: {}, actionsDone: {}, wolfVotes: {}, seerChecks: {}, priestChecks: {}, peekChecks: {}, protectedByCard: {} };
+      updates['day'] = {};
+      updates['meta/status'] = 'playing';
+      updates['meta/round'] = 1;
+      updates['meta/isQADay'] = false;
+      updates['meta/winnerText'] = null;
+      updates['meta/winnerFaction'] = null;
+      updates['meta/phase'] = 'night_actions';
+
+      // Check if Round 1 is Q&A day (if host set qaEvery = 1)
+      const qaEvery = Number(settings.qaEvery || 2);
+      if (qaEvery === 1 && players.some((p, i) => (cardsPerPlayer > 0 ? cardKeys[i % cardKeys.length] : null) === 'noi_doi')) {
+        updates['meta/phase'] = 'night_lie';
+      }
+
+      try {
+        await db.ref(`rooms/${state.roomCode}`).update(updates);
+        ping('night');
+      } catch (err) {
+        handleDbError(err);
+      }
+    }
+
+    async function restartToLobby() {
+      if (!state.room || !isHost(state.room)) return;
+      const players = getPlayersArr(state.room);
+      const updates = {
+        'meta/status': 'lobby',
+        'meta/phase': 'lobby',
+        'meta/round': 0,
+        'meta/isQADay': false,
+        'meta/winnerText': null,
+        'meta/winnerFaction': null,
+        'night': null,
+        'day': null,
+        'chats/wolves': null,
+        'chats/day': null,
+        'events': null
+      };
+      players.forEach(p => {
+        updates[`players/${p.id}`] = { id: p.id, name: p.name, seat: p.seat, isBot: !!p.isBot, alive: true, joinedAt: p.joinedAt || Date.now() };
+        updates[`chats/ai_${p.id}`] = null;
+      });
+      await db.ref(`rooms/${state.roomCode}`).update(updates).catch(handleDbError);
+    }
+
+    // =========================================================================
+    // 9. LOGIC HÀNH ĐỘNG ĐÊM / NGÀY / THẺ CHỨC NĂNG
+    // =========================================================================
+    function isNextDayQA(room) {
+      const qaEvery = Number((room.meta.settings && room.meta.settings.qaEvery) || 2);
+      const round = Number(room.meta.round || 1);
+      return round % qaEvery === 0;
+    }
+
+    function needsLiePrompt(room, p) {
+      if (!p || !p.alive) return false;
+      if (!isNextDayQA(room)) return false;
+      return canUseCard(p, room.meta.round) && p.card === 'noi_doi';
+    }
+
+    function needsNightAction(room, p) {
+      if (!p || !p.alive) return false;
+      if (p.role === 'soi') return true;
+      if (p.role === 'bao_ve') return true;
+      if (p.role === 'tien_tri' && (p.seerCharges || 0) > 0) return true;
+      if (p.role === 'muc_su') return true;
+      if (canUseCard(p, room.meta.round) && p.card === 'soi_len' && getDead(room).length > 0) return true;
+      return false;
+    }
+
+    function needsWitchTurn(room) {
+      const witch = getAlive(room).find(p => p.role === 'phu_thuy');
+      if (!witch) return null;
+      if ((witch.savePotions || 0) <= 0 && (witch.killPotions || 0) <= 0) return null;
+      return witch;
+    }
+
+    // Player actions -> Firebase
+    async function submitLieChoice(useIt) {
+      const room = state.room; if (!room) return;
+      const me = getMe(room); if (!me) return;
+      const updates = {};
+      updates[`night/lieDone/${me.id}`] = true;
+      if (useIt && canUseCard(me, room.meta.round) && me.card === 'noi_doi') {
+        updates[`players/${me.id}/cardUsed`] = true;
+        updates[`players/${me.id}/lieActiveTomorrow`] = true;
+        pushAI(state.roomCode, me.id, '🎭 Đã ghi nhận bí mật: Ngày mai bạn được phép trả lời SAI trong phiên Vấn Đáp!');
+      } else {
+        pushAI(state.roomCode, me.id, 'Bạn không dùng Thẻ Nói Dối đêm nay.');
+      }
+      await db.ref(`rooms/${state.roomCode}`).update(updates).catch(handleDbError);
+    }
+
+    async function submitWolfVote(targetId) {
+      const room = state.room; if (!room) return;
+      const me = getMe(room); if (!me || me.role !== 'soi') return;
+      const target = room.players[targetId];
+      if (!target || !target.alive) return;
+      await db.ref(`rooms/${state.roomCode}`).update({
+        [`night/wolfVotes/${me.id}`]: targetId,
+        [`night/actionsDone/${me.id}`]: true
+      }).catch(handleDbError);
+      pushAI(state.roomCode, me.id, `🩸 Đã chốt mục tiêu cắn: ${target.name}.`);
+    }
+
+    async function submitSeerCheck(targetId) {
+      const room = state.room; if (!room) return;
+      const me = getMe(room); if (!me || me.role !== 'tien_tri' || (me.seerCharges || 0) <= 0) return;
+      const target = room.players[targetId]; if (!target || !target.alive) return;
+      const isWolf = target.faction === 'wolf';
+      await db.ref(`rooms/${state.roomCode}`).update({
+        [`night/seerChecks/${me.id}`]: targetId,
+        [`night/actionsDone/${me.id}`]: true,
+        [`players/${me.id}/seerCharges`]: Math.max(0, (me.seerCharges || 0) - 1)
+      }).catch(handleDbError);
+      pushAI(state.roomCode, me.id,
+        isWolf
+          ? `🔮 Quả cầu sáng đỏ! ${target.name} THUỘC PHE SÓI! (Còn ${Math.max(0, me.seerCharges - 1)} lượt soi)`
+          : `🔮 Quả cầu dịu xanh! ${target.name} KHÔNG phải Sói (${target.faction === 'village' ? 'Phe Dân Làng' : 'Phe khác / Trung lập'}). (Còn ${Math.max(0, me.seerCharges - 1)} lượt soi)`
+      );
+    }
+
+    async function submitProtectTargets(targetIds) {
+      const room = state.room; if (!room) return;
+      const me = getMe(room); if (!me || me.role !== 'bao_ve') return;
+      const maxP = me.maxProtect || 1;
+      const clean = [...new Set(targetIds)].slice(0, maxP).filter(id => room.players[id]?.alive);
+      const names = clean.map(id => room.players[id].name).join(', ');
+      await db.ref(`rooms/${state.roomCode}`).update({
+        'night/protectTargets': clean,
+        [`night/actionsDone/${me.id}`]: true
+      }).catch(handleDbError);
+      pushAI(state.roomCode, me.id, clean.length ? `🛡️ Đêm nay bạn bảo vệ: ${names}.` : '🛡️ Đêm nay bạn không bảo vệ ai.');
+    }
+
+    async function submitPriestCheck(t1, t2) {
+      const room = state.room; if (!room) return;
+      const me = getMe(room); if (!me || me.role !== 'muc_su') return;
+      const p1 = room.players[t1], p2 = room.players[t2];
+      if (!p1 || !p2 || t1 === t2) return;
+      const same = p1.faction === p2.faction;
+      await db.ref(`rooms/${state.roomCode}`).update({
+        [`night/priestChecks/${me.id}`]: [t1, t2],
+        [`night/actionsDone/${me.id}`]: true
+      }).catch(handleDbError);
+      pushAI(state.roomCode, me.id, `✝️ Kết quả: ${p1.name} và ${p2.name} ${same ? 'CÙNG PHE!' : 'KHÁC PHE!'}`);
+    }
+
+    async function submitSkipNightAction() {
+      const room = state.room; if (!room) return;
+      const me = getMe(room); if (!me) return;
+      await db.ref(`rooms/${state.roomCode}/night/actionsDone/${me.id}`).set(true).catch(handleDbError);
+      pushAI(state.roomCode, me.id, 'Bạn đã bỏ qua hành động đêm nay.');
+    }
+
+    async function submitCardProtectNight(targetId) {
+      const room = state.room; if (!room) return;
+      const me = getMe(room);
+      if (!canUseCard(me, room.meta.round) || me.card !== 'bao_ho') return;
+      const target = room.players[targetId]; if (!target || !target.alive) return;
+      await db.ref(`rooms/${state.roomCode}`).update({
+        [`players/${me.id}/cardUsed`]: true,
+        [`night/protectedByCard/${targetId}`]: true
+      }).catch(handleDbError);
+      pushAI(state.roomCode, me.id, `🔰 Đã dùng Thẻ Bảo Hộ che chắn cho ${target.name} trong đêm nay!`);
+      showToast(`Đã bảo hộ ${target.name}!`);
+    }
+
+    async function submitPeekDead(deadId) {
+      const room = state.room; if (!room) return;
+      const me = getMe(room);
+      if (!canUseCard(me, room.meta.round) || me.card !== 'soi_len') return;
+      const target = room.players[deadId]; if (!target || target.alive) return;
+      const rInfo = ROLES[target.role];
+      await db.ref(`rooms/${state.roomCode}`).update({
+        [`players/${me.id}/cardUsed`]: true,
+        [`night/peekChecks/${me.id}`]: deadId,
+        [`night/actionsDone/${me.id}`]: true
+      }).catch(handleDbError);
+      pushAI(state.roomCode, me.id, `👁️ Soi lén thành công! ${target.name} (đã chết) từng là ${rInfo.emoji} ${rInfo.name} (${rInfo.factionName}).`);
+    }
+
+    async function submitWitchAction(saveVictim, killTargetId) {
+      const room = state.room; if (!room) return;
+      const me = getMe(room); if (!me || me.role !== 'phu_thuy') return;
+      const updates = { 'night/witchDone': true };
+      let saveLeft = me.savePotions || 0;
+      let killLeft = me.killPotions || 0;
+      const logs = [];
+      if (saveVictim && saveLeft > 0 && room.night && room.night.witchTarget) {
+        updates['night/witchSaved'] = true;
+        saveLeft -= 1;
+        updates[`players/${me.id}/savePotions`] = saveLeft;
+        logs.push(`Cứu ${room.players[room.night.witchTarget]?.name || ''}`);
+      }
+      if (killTargetId && killLeft > 0 && room.players[killTargetId]?.alive) {
+        updates['night/witchKill'] = killTargetId;
+        killLeft -= 1;
+        updates[`players/${me.id}/killPotions`] = killLeft;
+        logs.push(`Giết ${room.players[killTargetId].name}`);
+      }
+      await db.ref(`rooms/${state.roomCode}`).update(updates).catch(handleDbError);
+      pushAI(state.roomCode, me.id, logs.length ? `🧙‍♀️ Đã dùng bình: ${logs.join(' & ')}. (Còn ${saveLeft} Cứu / ${killLeft} Giết)` : '🧙‍♀️ Đêm nay bạn không dùng bình nào.');
+    }
+
+    async function submitReviveChoice(useIt, contextPhase) {
+      const room = state.room; if (!room) return;
+      const me = getMe(room); if (!me) return;
+      const field = contextPhase === 'night' ? 'night/pendingRevive' : 'day/pendingRevive';
+      const updates = { [field]: null };
+      if (useIt && canUseCard(me, room.meta.round) && me.card === 'hoi_sinh') {
+        updates[`players/${me.id}/cardUsed`] = true;
+        updates[`players/${me.id}/alive`] = true;
+        updates[`players/${me.id}/lives`] = 1;
+        pushAI(state.roomCode, me.id, '💖 Bạn đã kích hoạt Thẻ Hồi Sinh và trở lại cõi sống!');
+      } else {
+        updates[`players/${me.id}/alive`] = false;
+        updates[`players/${me.id}/lives`] = 0;
+        pushAI(state.roomCode, me.id, 'Bạn đã ra đi... Hãy giữ kín vai trò và theo dõi ván đấu nhé.');
+      }
+      await db.ref(`rooms/${state.roomCode}`).update(updates).catch(handleDbError);
+    }
+
+    async function submitWillTarget(targetId, contextPhase) {
+      const room = state.room; if (!room) return;
+      const me = getMe(room); if (!me) return;
+      const field = contextPhase === 'night' ? 'night/pendingWill' : 'day/pendingWill';
+      const nextRound = contextPhase === 'night' ? (room.meta.round || 1) : (room.meta.round || 1) + 1;
+      const updates = { [field]: null };
+      if (targetId && canUseCard(me, room.meta.round) && me.card === 'di_chuc') {
+        updates[`players/${me.id}/cardUsed`] = true;
+        updates[`players/${targetId}/bannedCardUntilRound`] = nextRound;
+        pushAI(state.roomCode, me.id, `📜 Di chúc đã lập: ${room.players[targetId].name} bị cấm dùng Thẻ Chức Năng ở vòng ${nextRound}!`);
+      }
+      await db.ref(`rooms/${state.roomCode}`).update(updates).catch(handleDbError);
+    }
+
+    async function submitWitchDaySave(useIt) {
+      const room = state.room; if (!room) return;
+      const me = getMe(room); if (!me || me.role !== 'phu_thuy') return;
+      const updates = { 'day/pendingWitchDaySave': null };
+      if (useIt && (me.savePotions || 0) > 0) {
+        updates[`players/${me.id}/savePotions`] = me.savePotions - 1;
+        updates['day/witchDaySaved'] = true;
+        pushAI(state.roomCode, me.id, '🧪 Bạn đã tự uống bình Cứu thoát chết khỏi giá treo cổ!');
+      } else {
+        updates['day/witchDaySaved'] = false;
+      }
+      await db.ref(`rooms/${state.roomCode}`).update(updates).catch(handleDbError);
+    }
+
+    // Day Q&A actions
+    async function submitQAAnswer(ans) {
+      const room = state.room; if (!room) return;
+      const me = getMe(room); if (!me || !me.alive) return;
+      await db.ref(`rooms/${state.roomCode}/day/qaAnswers/${me.id}`).set(ans).catch(handleDbError);
+      pushDayChat(state.roomCode, me.id, me.name, `Trả lời Vấn Đáp: "${ans}"`);
+    }
+
+    async function useSkipQA() {
+      const room = state.room; if (!room) return;
+      const me = getMe(room);
+      if (!canUseCard(me, room.meta.round) || me.card !== 'mien_van_dap') return;
+      await db.ref(`rooms/${state.roomCode}`).update({
+        [`players/${me.id}/cardUsed`]: true,
+        [`day/qaAnswers/${me.id}`]: 'Miễn trả lời 🤐'
+      }).catch(handleDbError);
+      pushDayChat(state.roomCode, 'sys', 'AI Quản Trò', `${me.name} đã dùng Thẻ Miễn Vấn Đáp để khóa miệng lượt này!`, true);
+    }
+
+    async function useRedirectQA(targetId) {
+      const room = state.room; if (!room) return;
+      const me = getMe(room);
+      if (!canUseCard(me, room.meta.round) || me.card !== 'chuyen_huong') return;
+      const target = room.players[targetId]; if (!target || !target.alive || targetId === me.id) return;
+      const myQ = room.day?.qaQuestions?.[me.id] || QUESTION_CARDS[0];
+      await db.ref(`rooms/${state.roomCode}`).update({
+        [`players/${me.id}/cardUsed`]: true,
+        [`day/qaAnswers/${me.id}`]: `Chuyển → ${target.name} ↪️`,
+        [`day/qaExtraTarget/${targetId}`]: { from: me.name, question: myQ }
+      }).catch(handleDbError);
+      pushDayChat(state.roomCode, 'sys', 'AI Quản Trò', `${me.name} đã dùng Thẻ Chuyển Hướng, đẩy câu hỏi sang cho ${target.name}!`, true);
+    }
+
+    async function useTruthCard(targetId) {
+      const room = state.room; if (!room) return;
+      const me = getMe(room);
+      if (!canUseCard(me, room.meta.round) || me.card !== 'ep_su_that') return;
+      const target = room.players[targetId]; if (!target || !target.alive || targetId === me.id) return;
+      const wasLying = !!target.lieActiveTomorrow;
+      await db.ref(`rooms/${state.roomCode}`).update({
+        [`players/${me.id}/cardUsed`]: true,
+        [`players/${targetId}/lieActiveTomorrow`]: false,
+        [`day/truthChecks/${targetId}`]: { by: me.name, hadLie: wasLying }
+      }).catch(handleDbError);
+      pushDayChat(state.roomCode, 'sys', 'AI Quản Trò',
+        `⚖️ ${me.name} dùng Thẻ Ép Sự Thật lên ${target.name}! Quản trò xác nhận: ${wasLying ? `${target.name} ĐÃ BẬT Thẻ Nói Dối (nay bị vô hiệu hóa)!` : `${target.name} KHÔNG bật Thẻ Nói Dối.`}`, true
+      );
+      state.truthMode = false;
+    }
+
+    async function submitCardProtectDay(targetId) {
+      const room = state.room; if (!room) return;
+      const me = getMe(room);
+      if (!canUseCard(me, room.meta.round) || me.card !== 'bao_ho') return;
+      const target = room.players[targetId]; if (!target || !target.alive) return;
+      await db.ref(`rooms/${state.roomCode}`).update({
+        [`players/${me.id}/cardUsed`]: true,
+        [`day/protectedByCard/${targetId}`]: true
+      }).catch(handleDbError);
+      pushAI(state.roomCode, me.id, `🔰 Bạn đã dùng Thẻ Bảo Hộ cho ${target.name} trong phiên bỏ phiếu hôm nay!`);
+      showToast(`Đã bảo hộ ${target.name} hôm nay!`);
+    }
+
+    async function submitDayVote(targetId, useDouble) {
+      const room = state.room; if (!room) return;
+      const me = getMe(room); if (!me || !me.alive) return;
+      const updates = { [`day/votes/${me.id}`]: targetId };
+      if (useDouble && canUseCard(me, room.meta.round) && me.card === 'phieu_doi') {
+        updates[`players/${me.id}/cardUsed`] = true;
+        updates[`day/doubleVoteUsed/${me.id}`] = true;
+      }
+      await db.ref(`rooms/${state.roomCode}`).update(updates).catch(handleDbError);
+      showToast(targetId === 'skip' ? 'Đã bỏ phiếu trống' : `Đã bầu ${room.players[targetId]?.name}`);
+    }
+
+    async function handleSendDayChat() {
+      const inp = document.getElementById('dayChatInput');
+      if (!inp || !state.room) return;
+      const txt = inp.value.trim(); if (!txt) return;
+      const me = getMe(state.room);
+      if (!me) return;
+      inp.value = '';
+      await pushDayChat(state.roomCode, me.id, me.alive ? me.name : `[Hồn ma] ${me.name}`, txt);
+    }
+
+    async function handleSendWolfChat() {
+      const inp = document.getElementById('wolfChatInput');
+      if (!inp || !state.room) return;
+      const txt = inp.value.trim(); if (!txt) return;
+      const me = getMe(state.room);
+      if (!me || me.role !== 'soi') return;
+      inp.value = '';
+      await pushWolfChat(state.roomCode, me.id, me.name, txt);
+    }
+
+    // =========================================================================
+    // 10. HOST GAME MASTER ENGINE (CHUYỂN PHA, PHÂN GIẢI, BOT TỰ CHƠI)
+    // =========================================================================
+    function onRoomUpdated(room) {
+      const pKey = `${room.meta.status}|${room.meta.round}|${room.meta.phase}`;
+      if (pKey !== state.lastPhaseKey) {
+        const me = getMe(room);
+        if (state.lastPhaseKey && me && me.alive) {
+          if (room.meta.phase === 'night_lie' && needsLiePrompt(room, me)) ping('alert');
+          else if (room.meta.phase === 'night_actions' && needsNightAction(room, me)) ping('turn');
+          else if (room.meta.phase === 'night_witch' && me.role === 'phu_thuy') ping('alert');
+          else if (room.meta.phase === 'day_qa' || room.meta.phase === 'day_discuss') ping('turn');
+        }
+        state.lastPhaseKey = pKey;
+        state.selProtect = [];
+        state.selPriest = [];
+        state.selWitchKill = null;
+        state.selDoubleVote = false;
+        state.truthMode = false;
+      }
+
+      if (isHost(room) && room.meta.status === 'playing') {
+        scheduleHostChecks(room);
+      }
+      render();
+    }
+
+    function scheduleHostChecks(room) {
+      clearTimeout(state.botTimer);
+      state.botTimer = setTimeout(async () => {
+        if (state.advancing || !state.room || !isHost(state.room)) return;
+        state.advancing = true;
+        try {
+          await runBotActions(state.room);
+          await maybeAdvancePhase(state.room);
+        } catch (e) {
+          console.error('Host engine err:', e);
+        } finally {
+          state.advancing = false;
+        }
+      }, 650);
+    }
+
+    async function runBotActions(room) {
+      const phase = room.meta.phase;
+      const alive = getAlive(room);
+      const bots = alive.filter(p => p.isBot);
+      const updates = {};
+      let dirty = false;
+
+      if (phase === 'night_lie') {
+        const lieDone = (room.night && room.night.lieDone) || {};
+        bots.filter(b => needsLiePrompt(room, b) && !lieDone[b.id]).forEach(b => {
+          updates[`night/lieDone/${b.id}`] = true;
+          if (Math.random() < 0.5) {
+            updates[`players/${b.id}/cardUsed`] = true;
+            updates[`players/${b.id}/lieActiveTomorrow`] = true;
+          }
+          dirty = true;
+        });
+      }
+
+      if (phase === 'night_actions') {
+        const done = (room.night && room.night.actionsDone) || {};
+        bots.filter(b => needsNightAction(room, b) && !done[b.id]).forEach(b => {
+          const others = alive.filter(p => p.id !== b.id);
+          if (b.role === 'soi') {
+            const prey = others.filter(p => p.faction !== 'wolf');
+            const pick = prey.length ? prey[Math.floor(Math.random() * prey.length)] : others[0];
+            if (pick) updates[`night/wolfVotes/${b.id}`] = pick.id;
+          } else if (b.role === 'tien_tri' && (b.seerCharges || 0) > 0 && others.length) {
+            const pick = others[Math.floor(Math.random() * others.length)];
+            updates[`night/seerChecks/${b.id}`] = pick.id;
+            updates[`players/${b.id}/seerCharges`] = b.seerCharges - 1;
+          } else if (b.role === 'bao_ve') {
+            const picks = shuffle(alive).slice(0, b.maxProtect || 1).map(p => p.id);
+            updates['night/protectTargets'] = picks;
+          } else if (b.role === 'muc_su' && others.length >= 2) {
+            const picks = shuffle(others).slice(0, 2).map(p => p.id);
+            updates[`night/priestChecks/${b.id}`] = picks;
+          }
+          updates[`night/actionsDone/${b.id}`] = true;
+          dirty = true;
+        });
+      }
+
+      if (phase === 'night_witch') {
+        const witch = needsWitchTurn(room);
+        if (witch && witch.isBot && !(room.night && room.night.witchDone)) {
+          const targetId = room.night && room.night.witchTarget;
+          if (targetId && witch.savePotions > 0 && Math.random() < 0.7) {
+            updates['night/witchSaved'] = true;
+            updates[`players/${witch.id}/savePotions`] = witch.savePotions - 1;
+          } else if (witch.killPotions > 0 && Math.random() < 0.45) {
+            const pool = alive.filter(p => p.id !== witch.id);
+            if (pool.length) {
+              const pick = pool[Math.floor(Math.random() * pool.length)];
+              updates['night/witchKill'] = pick.id;
+              updates[`players/${witch.id}/killPotions`] = witch.killPotions - 1;
+            }
+          }
+          updates['night/witchDone'] = true;
+          dirty = true;
+        }
+      }
+
+      if (phase === 'night_revive' && room.night?.pendingRevive) {
+        const p = room.players[room.night.pendingRevive];
+        if (p && p.isBot) {
+          updates[`players/${p.id}/cardUsed`] = true;
+          updates[`players/${p.id}/alive`] = true;
+          updates[`players/${p.id}/lives`] = 1;
+          updates['night/pendingRevive'] = null;
+          dirty = true;
+        }
+      }
+      if (phase === 'night_will' && room.night?.pendingWill) {
+        const p = room.players[room.night.pendingWill];
+        if (p && p.isBot) {
+          const pool = alive.filter(x => x.id !== p.id);
+          if (pool.length) updates[`players/${pool[0].id}/bannedCardUntilRound`] = room.meta.round || 1;
+          updates[`players/${p.id}/cardUsed`] = true;
+          updates['night/pendingWill'] = null;
+          dirty = true;
+        }
+      }
+
+      if (phase === 'day_qa') {
+        const ans = (room.day && room.day.qaAnswers) || {};
+        bots.filter(b => !ans[b.id]).forEach(b => {
+          updates[`day/qaAnswers/${b.id}`] = Math.random() < 0.5 ? 'Có' : 'Không';
+          dirty = true;
+        });
+      }
+
+      if (phase === 'day_vote') {
+        const votes = (room.day && room.day.votes) || {};
+        bots.filter(b => !votes[b.id]).forEach(b => {
+          const pool = alive.filter(x => x.id !== b.id);
+          if (b.role === 'soi') {
+            const nonW = pool.filter(x => x.faction !== 'wolf');
+            const pick = nonW.length ? nonW[Math.floor(Math.random() * nonW.length)] : null;
+            updates[`day/votes/${b.id}`] = pick ? pick.id : 'skip';
+          } else {
+            updates[`day/votes/${b.id}`] = (pool.length && Math.random() < 0.85) ? pool[Math.floor(Math.random() * pool.length)].id : 'skip';
+          }
+          dirty = true;
+        });
+      }
+
+      if (phase === 'day_witch_save' && room.day?.pendingWitchDaySave) {
+        const w = room.players[room.day.pendingWitchDaySave];
+        if (w && w.isBot) {
+          updates[`players/${w.id}/savePotions`] = Math.max(0, (w.savePotions || 0) - 1);
+          updates['day/witchDaySaved'] = true;
+          updates['day/pendingWitchDaySave'] = null;
+          dirty = true;
+        }
+      }
+      if (phase === 'day_revive' && room.day?.pendingRevive) {
+        const p = room.players[room.day.pendingRevive];
+        if (p && p.isBot) {
+          updates[`players/${p.id}/cardUsed`] = true;
+          updates[`players/${p.id}/alive`] = true;
+          updates[`players/${p.id}/lives`] = 1;
+          updates['day/pendingRevive'] = null;
+          dirty = true;
+        }
+      }
+      if (phase === 'day_will' && room.day?.pendingWill) {
+        const p = room.players[room.day.pendingWill];
+        if (p && p.isBot) {
+          const pool = alive.filter(x => x.id !== p.id);
+          if (pool.length) updates[`players/${pool[0].id}/bannedCardUntilRound`] = (room.meta.round || 1) + 1;
+          updates[`players/${p.id}/cardUsed`] = true;
+          updates['day/pendingWill'] = null;
+          dirty = true;
+        }
+      }
+
+      if (dirty) await db.ref(`rooms/${state.roomCode}`).update(updates);
+    }
+
+    async function maybeAdvancePhase(room) {
+      const phase = room.meta.phase;
+      const alive = getAlive(room);
+
+      if (phase === 'night_lie') {
+        const elig = alive.filter(p => needsLiePrompt(room, p));
+        const done = (room.night && room.night.lieDone) || {};
+        if (elig.length === 0 || elig.every(p => done[p.id])) {
+          await db.ref(`rooms/${state.roomCode}/meta/phase`).set('night_actions');
+        }
+      } else if (phase === 'night_actions') {
+        const elig = alive.filter(p => needsNightAction(room, p));
+        const done = (room.night && room.night.actionsDone) || {};
+        if (elig.every(p => done[p.id])) {
+          await finishNightActionsAndGoWitch(room);
+        }
+      } else if (phase === 'night_witch') {
+        const witch = needsWitchTurn(room);
+        if (!witch || (room.night && room.night.witchDone)) {
+          await resolveNight(room);
+        }
+      } else if (phase === 'night_revive') {
+        if (!room.night || !room.night.pendingRevive) await continueAfterNightInterrupts(room);
+      } else if (phase === 'night_will') {
+        if (!room.night || !room.night.pendingWill) await finalizeMorning(room);
+      } else if (phase === 'day_qa') {
+        const ans = (room.day && room.day.qaAnswers) || {};
+        if (alive.every(p => !!ans[p.id])) {
+          await startDayDiscuss(room);
+        }
+      } else if (phase === 'day_vote') {
+        const votes = (room.day && room.day.votes) || {};
+        if (alive.every(p => !!votes[p.id])) {
+          await resolveDayVote(room);
+        }
+      } else if (phase === 'day_witch_save') {
+        if (!room.day || !room.day.pendingWitchDaySave) {
+          await finishDayLynch(room, room.day && room.day.lynchTarget, !!(room.day && room.day.witchDaySaved));
+        }
+      } else if (phase === 'day_revive') {
+        if (!room.day || !room.day.pendingRevive) await continueAfterDayInterrupts(room);
+      } else if (phase === 'day_will') {
+        if (!room.day || !room.day.pendingWill) await endDayAndStartNight(room);
+      }
+    }
+
+    function pickWolfTarget(room) {
+      const votes = (room.night && room.night.wolfVotes) || {};
+      const counts = {};
+      Object.values(votes).forEach(tid => { if (tid && room.players[tid]?.alive) counts[tid] = (counts[tid] || 0) + 1; });
+      const entries = Object.entries(counts);
+      if (!entries.length) return null;
+      entries.sort((a, b) => b[1] - a[1]);
+      return entries[0][0];
+    }
+
+    async function finishNightActionsAndGoWitch(room) {
+      const wolfTarget = pickWolfTarget(room);
+      const witch = needsWitchTurn(room);
+      if (witch) {
+        await db.ref(`rooms/${state.roomCode}`).update({
+          'night/wolfTarget': wolfTarget,
+          'night/witchTarget': wolfTarget,
+          'night/witchDone': false,
+          'meta/phase': 'night_witch'
+        });
+        const tName = wolfTarget ? room.players[wolfTarget]?.name : null;
+        pushAI(state.roomCode, witch.id,
+          tName
+            ? `🧙‍♀️ Đêm nay Sói đã cắn ${tName}! Bạn có muốn dùng bình Cứu (${witch.savePotions} còn) hoặc bình Giết (${witch.killPotions} còn) không?`
+            : `🧙‍♀️ Đêm nay Sói chưa cắn ai. Bạn có muốn dùng bình Giết (${witch.killPotions} còn) không?`
+        );
+      } else {
+        await db.ref(`rooms/${state.roomCode}/night/wolfTarget`).set(wolfTarget);
+        room.night = Object.assign({}, room.night, { wolfTarget });
+        await resolveNight(room);
+      }
+    }
+
+    async function resolveNight(room) {
+      const night = room.night || {};
+      const players = Object.assign({}, room.players);
+      const round = room.meta.round || 1;
+      const updates = {};
+      const protectList = night.protectTargets || [];
+      const cardProt = night.protectedByCard || {};
+      const diedMap = {}; // pid -> reason
+
+      const wolfTarget = night.wolfTarget || pickWolfTarget(room);
+      const witchKill = night.witchKill || null;
+      const witchSaved = !!night.witchSaved;
+
+      const aliveWolves = Object.values(players).filter(p => p.alive && p.faction === 'wolf');
+      const leadingWolf = aliveWolves.length ? aliveWolves[0] : null;
+      const witch = Object.values(players).find(p => p.role === 'phu_thuy');
+
+      // 1. Sói bite
+      if (wolfTarget && players[wolfTarget]?.alive) {
+        const isProtected = protectList.includes(wolfTarget) || !!cardProt[wolfTarget] || witchSaved;
+        if (!isProtected) {
+          const t = players[wolfTarget];
+          if ((t.lives || 1) > 1) {
+            updates[`players/${wolfTarget}/lives`] = t.lives - 1;
+            pushAI(state.roomCode, wolfTarget, `⚠️ Đêm qua bạn bị Sói cắn nhưng nhờ có nhiều mạng, bạn vẫn sống sót (còn ${t.lives - 1} mạng)!`);
+          } else {
+            diedMap[wolfTarget] = 'wolf';
+          }
+        }
+      }
+
+      // 2. Witch kill potion
+      if (witchKill && players[witchKill]?.alive) {
+        const isCardProt = !!cardProt[witchKill];
+        if (!isCardProt) {
+          const t = players[witchKill];
+          if (t.role !== 'gia_lang' && (t.lives || 1) > 1) {
+            updates[`players/${witchKill}/lives`] = t.lives - 1;
+            pushAI(state.roomCode, witchKill, `⚠️ Đêm qua bạn trúng độc nhưng nhờ còn nhiều mạng nên vẫn sống (còn ${t.lives - 1} mạng)!`);
+          } else {
+            diedMap[witchKill] = 'witch';
+          }
+        }
+      }
+
+      // 3. Nội tại Bảo Vệ phản đòn (bị giết đêm -> kéo kẻ giết đi cùng)
+      Object.keys(diedMap).forEach(pid => {
+        if (players[pid]?.role === 'bao_ve') {
+          const killer = diedMap[pid] === 'witch' ? witch : leadingWolf;
+          if (killer && killer.alive && killer.id !== pid) {
+            if ((killer.lives || 1) > 1 && !(diedMap[killer.id])) {
+              updates[`players/${killer.id}/lives`] = killer.lives - 1;
+              pushAI(state.roomCode, killer.id, `🛡️ Bạn tấn công trúng Bảo Vệ và bị phản đòn! Mất 1 mạng (còn ${killer.lives - 1} mạng).`);
+            } else {
+              diedMap[killer.id] = 'retaliate';
+              pushAI(state.roomCode, killer.id, `🛡️ Bạn bị Bảo Vệ kéo theo xuống mồ!`);
+            }
+          }
+        }
+      });
+
+      const diedIds = Object.keys(diedMap);
+      const pendingReviveList = [];
+      const pendingWillList = [];
+
+      diedIds.forEach(pid => {
+        const p = players[pid];
+        if (!p) return;
+        if (canUseCard(p, round) && p.card === 'hoi_sinh') {
+          pendingReviveList.push(pid);
+        } else {
+          updates[`players/${pid}/alive`] = false;
+          updates[`players/${pid}/lives`] = 0;
+          if (canUseCard(p, round) && p.card === 'di_chuc') pendingWillList.push(pid);
+        }
+      });
+
+      updates['night/diedIds'] = diedIds;
+      updates['night/pendingReviveQueue'] = pendingReviveList;
+      updates['night/pendingWillQueue'] = pendingWillList;
+
+      await db.ref(`rooms/${state.roomCode}`).update(updates);
+      const fresh = (await db.ref(`rooms/${state.roomCode}`).once('value')).val();
+      await continueAfterNightInterrupts(fresh);
+    }
+
+    async function continueAfterNightInterrupts(room) {
+      const rq = (room.night && room.night.pendingReviveQueue) || [];
+      if (rq.length > 0) {
+        const pid = rq[0];
+        await db.ref(`rooms/${state.roomCode}`).update({
+          'night/pendingReviveQueue': rq.slice(1),
+          'night/pendingRevive': pid,
+          'meta/phase': 'night_revive'
+        });
+        pushAI(state.roomCode, pid, '💖 Bạn vừa bị tấn công tử mạng trong đêm! Bạn có muốn dùng Thẻ Hồi Sinh để sống lại ngay không?');
+        return;
+      }
+      const wq = (room.night && room.night.pendingWillQueue) || [];
+      if (wq.length > 0) {
+        const pid = wq[0];
+        await db.ref(`rooms/${state.roomCode}`).update({
+          'night/pendingWillQueue': wq.slice(1),
+          'night/pendingWill': pid,
+          'meta/phase': 'night_will'
+        });
+        return;
+      }
+      await finalizeMorning(room);
+    }
+
+    async function applyPostDeathSpecials(room, updates) {
+      // Simulate post-update alive state
+      const players = JSON.parse(JSON.stringify(room.players || {}));
+      Object.entries(updates).forEach(([k, v]) => {
+        const m = k.match(/^players\/([^/]+)\/([^/]+)$/);
+        if (m && players[m[1]]) players[m[1]][m[2]] = v;
+      });
+      const alive = Object.values(players).filter(p => p.alive);
+      const aliveWolves = alive.filter(p => p.faction === 'wolf');
+      const aliveVillage = alive.filter(p => p.faction === 'village');
+
+      // 1. Huyết nộ (bàn có >=2 Sói lúc đầu, giờ còn đúng 1 Sói)
+      const allWolvesEver = Object.values(players).filter(p => p.role === 'soi');
+      if (allWolvesEver.length >= 2 && aliveWolves.length === 1 && !aliveWolves[0].frenzyUsed) {
+        const w = aliveWolves[0];
+        updates[`players/${w.id}/lives`] = (w.lives || 1) + 1;
+        updates[`players/${w.id}/frenzyActive`] = true;
+        updates[`players/${w.id}/frenzyUsed`] = true;
+        pushAI(state.roomCode, w.id, `🔥 HUYẾT NỘ KÍCH HOẠT! Đồng đội Sói đã ngã xuống, bạn bí mật nhận +1 mạng ẩn (tổng ${(w.lives || 1) + 1} mạng)!`);
+      }
+
+      // 2. Bóng Ma Thay Thế
+      const ghost = alive.find(p => p.role === 'bong_ma' && p.faction === 'ghost');
+      if (ghost) {
+        if (aliveWolves.length === 0 && aliveVillage.length > 0) {
+          updates[`players/${ghost.id}/role`] = 'soi';
+          updates[`players/${ghost.id}/faction`] = 'wolf';
+          updates[`players/${ghost.id}/lives`] = 1;
+          pushAI(state.roomCode, ghost.id, '👻 Phe Sói đã bị tiêu diệt hoàn toàn! Bạn lập tức THẾ CHỖ và trở thành SÓI để tiếp tục trận đấu!');
+          aliveWolves.push(Object.assign({}, ghost, { role: 'soi', faction: 'wolf' }));
+        } else if (aliveVillage.length === 0 && aliveWolves.length > 0) {
+          updates[`players/${ghost.id}/role`] = 'dan';
+          updates[`players/${ghost.id}/faction`] = 'village';
+          pushAI(state.roomCode, ghost.id, '👻 Phe Dân Làng đã ngã xuống hết! Bạn lập tức THẾ CHỖ trở thành Dân Làng để tiếp tục trận đấu!');
+          aliveVillage.push(Object.assign({}, ghost, { role: 'dan', faction: 'village' }));
+        }
+      }
+
+      // 3. Check win conditions
+      const traitor = alive.find(p => p.role === 'phan_boi');
+      if (traitor && alive.length <= 3) {
+        return { winnerFaction: 'traitor', winnerText: `🗡️ KẺ MƯU MÔ (${traitor.name}) CHIẾN THẮNG! Chỉ còn hắn và ${alive.length - 1} người sống sót.` };
+      }
+      if (aliveWolves.length === 0) {
+        return { winnerFaction: 'village', winnerText: '🧑‍🌾 PHE DÂN LÀNG CHIẾN THẮNG! Toàn bộ Sói đã bị tiêu diệt.' };
+      }
+      if (aliveWolves.length >= (alive.length - aliveWolves.length)) {
+        return { winnerFaction: 'wolf', winnerText: '🐺 PHE SÓI CHIẾN THẮNG! Sói đã áp đảo hoàn toàn ngôi làng.' };
+      }
+      return null;
+    }
+
+    async function finalizeMorning(room) {
+      const round = room.meta.round || 1;
+      const deadList = (room.night && room.night.diedIds || []).filter(id => room.players[id] && !room.players[id].alive);
+      const deadNames = deadList.map(id => room.players[id].name);
+      const msg = deadNames.length
+        ? `☀️ Trời sáng rồi! Đêm qua đã có người ngã xuống: ${deadNames.join(', ')}. (Không lật bài vai trò)`
+        : `☀️ Trời sáng rồi! Đêm qua bình yên, không có ai chết!`;
+
+      const updates = {};
+      const win = await applyPostDeathSpecials(room, updates);
+      if (win) {
+        updates['meta/status'] = 'ended';
+        updates['meta/phase'] = 'ended';
+        updates['meta/winnerFaction'] = win.winnerFaction;
+        updates['meta/winnerText'] = win.winnerText;
+        updates['day/announcement'] = msg;
+        await db.ref(`rooms/${state.roomCode}`).update(updates);
+        pushDayChat(state.roomCode, 'sys', 'AI Quản Trò', msg, true);
+        pushDayChat(state.roomCode, 'sys', 'AI Quản Trò', win.winnerText, true);
+        return;
+      }
+
+      const isQA = isNextDayQA(room);
+      updates['meta/isQADay'] = isQA;
+      updates['day'] = {
+        announcement: msg,
+        diedLastNight: deadNames,
+        qaQuestions: {},
+        qaAnswers: {},
+        truthChecks: {},
+        votes: {},
+        protectedByCard: {},
+        doubleVoteUsed: {},
+        timerEnd: 0,
+        timerRemaining: Number(room.meta.settings?.discussionSec || 300)
+      };
+
+      pushSysEvent(state.roomCode, round, 'day', msg);
+      pushDayChat(state.roomCode, 'sys', 'AI Quản Trò', msg, true);
+
+      if (isQA) {
+        const alive = getAlive(room);
+        const qs = shuffle(QUESTION_CARDS);
+        alive.forEach((p, i) => {
+          updates[`day/qaQuestions/${p.id}`] = qs[i % qs.length];
+        });
+        updates['meta/phase'] = 'day_qa';
+        pushDayChat(state.roomCode, 'sys', 'AI Quản Trò', `❓ Hôm nay (Vòng ${round}) là PHIÊN VẤN ĐÁP! Mỗi người đã nhận 1 Thẻ Câu Hỏi (chỉ trả lời Có hoặc Không).`, true);
+      } else {
+        const sec = Number(room.meta.settings?.discussionSec || 300);
+        updates['meta/phase'] = 'day_discuss';
+        updates['day/timerEnd'] = Date.now() + sec * 1000;
+      }
+
+      await db.ref(`rooms/${state.roomCode}`).update(updates);
+    }
+
+    async function startDayDiscuss(room) {
+      const sec = Number(room.meta.settings?.discussionSec || 300);
+      await db.ref(`rooms/${state.roomCode}`).update({
+        'meta/phase': 'day_discuss',
+        'day/timerEnd': Date.now() + sec * 1000,
+        'day/timerPaused': false
+      });
+      pushDayChat(state.roomCode, 'sys', 'AI Quản Trò', '🗣️ Phiên Vấn Đáp kết thúc! Cả làng bắt đầu thảo luận rồi bỏ phiếu treo cổ.', true);
+    }
+
+    async function startVotingPhase() {
+      if (!state.room || !isHost(state.room)) return;
+      await db.ref(`rooms/${state.roomCode}`).update({
+        'meta/phase': 'day_vote',
+        'day/votes': {},
+        'day/doubleVoteUsed': {}
+      });
+      pushDayChat(state.roomCode, 'sys', 'AI Quản Trò', '⚖️ Bắt đầu bỏ phiếu treo cổ! Cần quá bán (>50% số người sống) để treo cổ.', true);
+    }
+
+    function tallyVotes(room) {
+      const votes = (room.day && room.day.votes) || {};
+      const dbl = (room.day && room.day.doubleVoteUsed) || {};
+      const alive = getAlive(room);
+      const tally = {};
+      Object.entries(votes).forEach(([vid, tid]) => {
+        if (!room.players[vid]?.alive) return;
+        const w = dbl[vid] ? 2 : 1;
+        tally[tid] = (tally[tid] || 0) + w;
+      });
+      const threshold = Math.floor(alive.length / 2) + 1;
+      let topId = null, topCount = 0, tied = false;
+      Object.entries(tally).forEach(([tid, cnt]) => {
+        if (tid === 'skip') return;
+        if (cnt > topCount) { topId = tid; topCount = cnt; tied = false; }
+        else if (cnt === topCount && cnt > 0) tied = true;
+      });
+      return { tally, threshold, topId, topCount, tied, lynchId: (!tied && topCount >= threshold) ? topId : null };
+    }
+
+    async function resolveDayVote(room) {
+      const { lynchId, topCount, threshold } = tallyVotes(room);
+      if (!lynchId) {
+        pushDayChat(state.roomCode, 'sys', 'AI Quản Trò', `⚖️ Không ai đủ quá bán (${threshold} phiếu). Hôm nay không ai bị treo cổ!`, true);
+        await endDayAndStartNight(room);
+        return;
+      }
+      const target = room.players[lynchId];
+      // Thẻ Bảo Hộ ban ngày
+      if (room.day && room.day.protectedByCard && room.day.protectedByCard[lynchId]) {
+        pushDayChat(state.roomCode, 'sys', 'AI Quản Trò', `🔰 ${target.name} bị bầu quá bán (${topCount} phiếu) nhưng có lá chắn bí ẩn bảo vệ nên thoát chết!`, true);
+        await endDayAndStartNight(room);
+        return;
+      }
+      // Phù Thủy tự cứu khi bị treo cổ
+      if (target.role === 'phu_thuy' && (target.savePotions || 0) > 0) {
+        await db.ref(`rooms/${state.roomCode}`).update({
+          'day/lynchTarget': lynchId,
+          'day/pendingWitchDaySave': lynchId,
+          'meta/phase': 'day_witch_save'
+        });
+        pushAI(state.roomCode, lynchId, '⚠️ Cả làng đang treo cổ bạn! Bạn có muốn dùng 1 bình Cứu để TỰ CỨU mình không?');
+        return;
+      }
+      await finishDayLynch(room, lynchId, false);
+    }
+
+    async function finishDayLynch(room, lynchId, witchSaved) {
+      if (!lynchId || !room.players[lynchId]) {
+        await endDayAndStartNight(room);
+        return;
+      }
+      const target = room.players[lynchId];
+      if (witchSaved) {
+        pushDayChat(state.roomCode, 'sys', 'AI Quản Trò', `🧪 Một phép màu bí ẩn đã cứu ${target.name} khỏi giá treo cổ! Hôm nay không ai chết.`, true);
+        await endDayAndStartNight(room);
+        return;
+      }
+      // Kẻ Điên bị treo cổ -> thắng ngay!
+      if (target.role === 'ke_dien') {
+        const winText = `🤡 KẺ ĐIÊN (${target.name}) CHIẾN THẮNG! Cả làng đã mắc bẫy treo cổ đúng Kẻ Điên.`;
+        await db.ref(`rooms/${state.roomCode}`).update({
+          [`players/${lynchId}/alive`]: false,
+          'meta/status': 'ended',
+          'meta/phase': 'ended',
+          'meta/winnerFaction': 'jester',
+          'meta/winnerText': winText
+        });
+        pushDayChat(state.roomCode, 'sys', 'AI Quản Trò', winText, true);
+        return;
+      }
+      // Thẻ Hồi Sinh
+      if (canUseCard(target, room.meta.round) && target.card === 'hoi_sinh') {
+        await db.ref(`rooms/${state.roomCode}`).update({
+          'day/pendingRevive': lynchId,
+          'day/lynchTarget': lynchId,
+          'meta/phase': 'day_revive'
+        });
+        pushAI(state.roomCode, lynchId, '💖 Bạn vừa bị treo cổ! Dùng Thẻ Hồi Sinh để sống lại ngay?');
+        return;
+      }
+
+      const updates = {
+        [`players/${lynchId}/alive`]: false,
+        [`players/${lynchId}/lives`]: 0
+      };
+      pushDayChat(state.roomCode, 'sys', 'AI Quản Trò', `🪓 ${target.name} đã bị làng treo cổ! (Không lật bài vai trò)`, true);
+      pushSysEvent(state.roomCode, room.meta.round, 'day', `${target.name} bị treo cổ.`);
+      await db.ref(`rooms/${state.roomCode}`).update(updates);
+
+      if (canUseCard(target, room.meta.round) && target.card === 'di_chuc') {
+        await db.ref(`rooms/${state.roomCode}`).update({
+          'day/pendingWill': lynchId,
+          'meta/phase': 'day_will'
+        });
+        return;
+      }
+      const fresh = (await db.ref(`rooms/${state.roomCode}`).once('value')).val();
+      await continueAfterDayInterrupts(fresh);
+    }
+
+    async function continueAfterDayInterrupts(room) {
+      await endDayAndStartNight(room);
+    }
+
+    async function endDayAndStartNight(room) {
+      const updates = {};
+      const win = await applyPostDeathSpecials(room, updates);
+      if (win) {
+        updates['meta/status'] = 'ended';
+        updates['meta/phase'] = 'ended';
+        updates['meta/winnerFaction'] = win.winnerFaction;
+        updates['meta/winnerText'] = win.winnerText;
+        await db.ref(`rooms/${state.roomCode}`).update(updates);
+        pushDayChat(state.roomCode, 'sys', 'AI Quản Trò', win.winnerText, true);
+        return;
+      }
+
+      // Reset lieActiveTomorrow after Q&A day
+      if (room.meta.isQADay) {
+        Object.keys(room.players || {}).forEach(pid => {
+          updates[`players/${pid}/lieActiveTomorrow`] = false;
+        });
+      }
+
+      const nextRound = Number(room.meta.round || 1) + 1;
+      const qaEvery = Number((room.meta.settings && room.meta.settings.qaEvery) || 2);
+      const nextIsQA = (nextRound % qaEvery === 0);
+      const hasLieHolder = Object.values(room.players || {}).some(p =>
+        p.alive && p.card === 'noi_doi' && !p.cardUsed && p.bannedCardUntilRound !== nextRound
+      );
+
+      updates['meta/round'] = nextRound;
+      updates['meta/isQADay'] = false;
+      updates['night'] = { log: [], lieDone: {}, actionsDone: {}, wolfVotes: {}, seerChecks: {}, priestChecks: {}, peekChecks: {}, protectedByCard: {} };
+      updates['meta/phase'] = (nextIsQA && hasLieHolder) ? 'night_lie' : 'night_actions';
+
+      await db.ref(`rooms/${state.roomCode}`).update(updates);
+      pushDayChat(state.roomCode, 'sys', 'AI Quản Trò', `🌙 Đêm thứ ${nextRound} buông xuống... Mọi người nhắm mắt lại!`, true);
+    }
+
+    // Host force-advance helper
+    async function hostForceAdvance() {
+      const room = state.room;
+      if (!room || !isHost(room)) return;
+      const phase = room.meta.phase;
+      if (phase === 'night_lie') await db.ref(`rooms/${state.roomCode}/meta/phase`).set('night_actions');
+      else if (phase === 'night_actions') await finishNightActionsAndGoWitch(room);
+      else if (phase === 'night_witch') await resolveNight(room);
+      else if (phase === 'night_revive') await db.ref(`rooms/${state.roomCode}/night/pendingRevive`).set(null);
+      else if (phase === 'night_will') await db.ref(`rooms/${state.roomCode}/night/pendingWill`).set(null);
+      else if (phase === 'day_qa') await startDayDiscuss(room);
+      else if (phase === 'day_discuss') await startVotingPhase();
+      else if (phase === 'day_vote') await resolveDayVote(room);
+      else if (phase === 'day_witch_save') await finishDayLynch(room, room.day?.lynchTarget, false);
+      else if (phase === 'day_revive') await db.ref(`rooms/${state.roomCode}/day/pendingRevive`).set(null);
+      else if (phase === 'day_will') await endDayAndStartNight(room);
+    }
+
+    // =========================================================================
+    // 11. RENDER UI (MOBILE-FIRST, RÕ RÀNG, MƯỢT MÀ)
+    // =========================================================================
+    function render() {
+      const main = document.getElementById('appMain');
+      const leaveBtn = document.getElementById('btnLeave');
+      if (!state.room) {
+        leaveBtn.classList.add('hidden');
+        main.innerHTML = renderLanding();
+        bindLandingEvents();
+        return;
+      }
+      leaveBtn.classList.remove('hidden');
+      const st = state.room.meta.status;
+      if (st === 'lobby') {
+        main.innerHTML = renderLobby(state.room);
+        bindLobbyEvents(state.room);
+      } else if (st === 'ended') {
+        main.innerHTML = renderEnded(state.room);
+        bindEndedEvents(state.room);
+      } else {
+        main.innerHTML = renderGame(state.room);
+        bindGameEvents(state.room);
+      }
+      // Keep chat scrolled down
+      ['aiMsgs', 'dayMsgs', 'wolfMsgs'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.scrollTop = el.scrollHeight;
+      });
+    }
+
+    function renderLanding() {
+      const resumeBanner = store.lastRoom ? `
+        <div class="card amber tight">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div>
+              <div style="font-size:13px;font-weight:800;">🔄 Quay lại phòng ${esc(store.lastRoom)}</div>
+              <div class="small muted">Lỡ tải lại trang? Vào tiếp ván cũ ngay.</div>
+            </div>
+            <button class="btn btn-primary btn-sm" style="width:auto;" id="btnResume">Vào lại</button>
+          </div>
+        </div>
+      ` : '';
+
+      const errBanner = state.firebaseError ? `
+        <div class="card red tight">
+          <div style="font-size:12.5px;line-height:1.45;"><b>⚠️ Lỗi Firebase:</b> ${esc(state.firebaseError)}</div>
+        </div>
+      ` : '';
+
+      return `
+        <div class="card violet center" style="padding:20px 16px;">
+          <div style="font-size:44px;margin-bottom:6px;">🐺🌕</div>
+          <h1 class="title" style="font-size:23px;">Ma Sói Biến Thể</h1>
+          <p class="subtitle">Chơi online thời gian thực • Quét mã QR vào phòng<br/><b>AI Quản Trò tự động</b> & Chat bí mật ban đêm</p>
+        </div>
+
+        ${resumeBanner}
+        ${errBanner}
+
+        <div class="card">
+          <div class="tabs mb-2">
+            <button class="tab ${state.landingTab === 'create' ? 'active' : ''}" id="tabCreate">Tạo phòng mới</button>
+            <button class="tab ${state.landingTab === 'join' ? 'active' : ''}" id="tabJoin">Vào phòng</button>
+          </div>
+
+          ${state.landingTab === 'create' ? `
+            <div class="field">
+              <label>Tên hiển thị của bạn</label>
+              <input class="input" id="inpNameCreate" maxlength="16" placeholder="Ví dụ: Phú, Minh, Lan..." value="${esc(state.myName)}" />
+            </div>
+            <button class="btn btn-primary" id="btnCreateRoom">✨ Tạo phòng Ma Sói Online</button>
+            <div class="center mt-2">
+              <button class="icon-btn" style="margin:0 auto;" id="btnOpenAdv">⚙️ Tùy chọn AI nâng cao</button>
+            </div>
+          ` : `
+            <div class="field">
+              <label>Mã phòng (4 ký tự)</label>
+              <input class="input code" id="inpRoomCode" maxlength="4" placeholder="ABCD" value="${esc(urlRoom)}" />
+            </div>
+            <div class="field">
+              <label>Tên hiển thị của bạn</label>
+              <input class="input" id="inpNameJoin" maxlength="16" placeholder="Ví dụ: Minh, Trang..." value="${esc(state.myName)}" />
+            </div>
+            <button class="btn btn-violet" id="btnJoinRoom">🚪 Vào phòng ngay</button>
+          `}
+        </div>
+
+        <div class="card tight">
+          <div class="sec-label">Luật nổi bật đã tích hợp</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="badge red">5–20 người</span>
+            <span class="badge red">Huyết nộ (+1 mạng ẩn)</span>
+            <span class="badge violet">Phù Thủy tự cứu</span>
+            <span class="badge green">Bảo Vệ phản đòn</span>
+            <span class="badge cyan">Vấn Đáp + Thẻ Nói Dối</span>
+            <span class="badge amber">9 Thẻ Chức Năng</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindLandingEvents() {
+      const tC = document.getElementById('tabCreate');
+      const tJ = document.getElementById('tabJoin');
+      if (tC) tC.onclick = () => { state.landingTab = 'create'; render(); };
+      if (tJ) tJ.onclick = () => { state.landingTab = 'join'; render(); };
+      const bC = document.getElementById('btnCreateRoom');
+      if (bC) bC.onclick = createRoom;
+      const bJ = document.getElementById('btnJoinRoom');
+      if (bJ) bJ.onclick = () => joinRoom();
+      const bR = document.getElementById('btnResume');
+      if (bR) bR.onclick = () => bindRoom(store.lastRoom);
+      const bA = document.getElementById('btnOpenAdv');
+      if (bA) bA.onclick = () => {
+        document.getElementById('advGeminiKey').value = loadStore().geminiKey || '';
+        document.getElementById('advModal').classList.add('open');
+      };
+    }
+
+    function renderLobby(room) {
+      const code = room.meta.code;
+      const players = getPlayersArr(room);
+      const host = isHost(room);
+      const st = room.meta.settings || {};
+      const shareUrl = getShareUrl(code);
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(shareUrl)}`;
+
+      return `
+        <div class="card center violet">
+          <div class="sec-label" style="justify-content:center;">Mã phòng của bạn</div>
+          <div class="room-code-big">${esc(code)}</div>
+          <div class="qr-wrap mt-2">
+            <img src="${qrSrc}" alt="QR vào phòng ${esc(code)}" />
+          </div>
+          <div class="small muted mt-2" style="word-break:break-all;">${esc(shareUrl)}</div>
+          <div class="btn-row mt-2">
+            <button class="btn btn-ghost btn-sm" id="btnCopyCode">📋 Copy mã</button>
+            <button class="btn btn-violet btn-sm" id="btnCopyLink">🔗 Copy link mời</button>
+          </div>
+        </div>
+
+        <div class="card tight">
+          <div class="sec-label">
+            <span>Người chơi trong phòng (${players.length}/20)</span>
+            <span class="badge ${players.length >= 5 ? 'green' : 'amber'}">${players.length >= 5 ? 'Đủ chơi' : 'Cần ≥ 5'}</span>
+          </div>
+          <div class="player-grid">
+            ${players.map(p => `
+              <div class="p-chip ${p.id === state.myId ? 'me' : ''}">
+                <div class="avatar">${esc(p.name.charAt(0).toUpperCase())}</div>
+                <div class="p-info">
+                  <div class="p-name">${esc(p.name)}</div>
+                  <div class="p-sub">
+                    ${p.id === room.meta.hostId ? '👑 Chủ phòng' : p.isBot ? '🤖 Bot test' : 'Thành viên'}
+                  </div>
+                </div>
+                ${host && p.id !== state.myId ? `<button class="icon-btn" style="padding:3px 6px;" data-kick="${esc(p.id)}">✕</button>` : ''}
+              </div>
+            `).join('')}
+          </div>
+          ${host ? `
+            <div class="btn-row mt-3">
+              <button class="btn btn-ghost btn-sm" id="btnAddBot">🤖 Thêm Bot test</button>
+              <button class="btn btn-primary btn-sm" id="btnStartGame" ${players.length < 5 ? 'disabled' : ''}>🚀 Bắt đầu ván</button>
+            </div>
+            <div class="small muted center mt-2">Mẹo: muốn thử chơi 1 mình ngay trên máy? Bấm "Thêm Bot test" đủ 5 người rồi bấm Bắt đầu!</div>
+          ` : `
+            <div class="center small muted mt-3">⏳ Đang chờ chủ phòng bấm <b>Bắt đầu ván</b>...</div>
+          `}
+        </div>
+
+        ${host ? `
+          <div class="card tight">
+            <div class="sec-label">Cài đặt ván chơi</div>
+            <div class="switch-row">
+              <span>Tần suất Vấn Đáp</span>
+              <select class="input" style="width:auto;padding:6px 10px;font-size:13px;" id="setQA">
+                <option value="2" ${Number(st.qaEvery || 2) === 2 ? 'selected' : ''}>2 vòng / lần (chuẩn)</option>
+                <option value="1" ${Number(st.qaEvery) === 1 ? 'selected' : ''}>Mỗi vòng</option>
+              </select>
+            </div>
+            <div class="switch-row">
+              <span>Phát Thẻ Chức Năng (dùng 1 lần)</span>
+              <div class="toggle ${Number(st.cardsPerPlayer ?? 1) > 0 ? 'on' : ''}" id="togCards"></div>
+            </div>
+            <div class="switch-row">
+              <span>Bật Kẻ Mưu Mô (từ 7 người)</span>
+              <div class="toggle ${st.enableTraitor !== false ? 'on' : ''}" id="togTraitor"></div>
+            </div>
+            <div class="switch-row">
+              <span>Bật Bóng Ma Thay Thế</span>
+              <div class="toggle ${st.enableGhost !== false ? 'on' : ''}" id="togGhost"></div>
+            </div>
+            <div class="switch-row">
+              <span>Thời gian thảo luận ngày</span>
+              <select class="input" style="width:auto;padding:6px 10px;font-size:13px;" id="setTimer">
+                <option value="180" ${Number(st.discussionSec) === 180 ? 'selected' : ''}>3 phút</option>
+                <option value="300" ${Number(st.discussionSec || 300) === 300 ? 'selected' : ''}>5 phút (chuẩn)</option>
+                <option value="420" ${Number(st.discussionSec) === 420 ? 'selected' : ''}>7 phút</option>
+              </select>
+            </div>
+            <div class="mt-2 center">
+              <button class="icon-btn" style="margin:0 auto;" id="btnOpenAdvLobby">⚙️ Khóa Gemini AI nâng cao (tùy chọn)</button>
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function bindLobbyEvents(room) {
+      document.getElementById('btnCopyCode').onclick = () => copyText(room.meta.code, 'Đã copy mã phòng!');
+      document.getElementById('btnCopyLink').onclick = () => copyText(getShareUrl(room.meta.code), 'Đã copy link mời!');
+      const bAdd = document.getElementById('btnAddBot');
+      if (bAdd) bAdd.onclick = addBot;
+      const bStart = document.getElementById('btnStartGame');
+      if (bStart) bStart.onclick = startGame;
+      document.querySelectorAll('[data-kick]').forEach(btn => {
+        btn.onclick = () => removePlayer(btn.getAttribute('data-kick'));
+      });
+      const qa = document.getElementById('setQA');
+      if (qa) qa.onchange = () => updateSetting('qaEvery', Number(qa.value));
+      const tm = document.getElementById('setTimer');
+      if (tm) tm.onchange = () => updateSetting('discussionSec', Number(tm.value));
+      const tC = document.getElementById('togCards');
+      if (tC) tC.onclick = () => updateSetting('cardsPerPlayer', Number(room.meta.settings?.cardsPerPlayer ?? 1) > 0 ? 0 : 1);
+      const tT = document.getElementById('togTraitor');
+      if (tT) tT.onclick = () => updateSetting('enableTraitor', room.meta.settings?.enableTraitor === false);
+      const tG = document.getElementById('togGhost');
+      if (tG) tG.onclick = () => updateSetting('enableGhost', room.meta.settings?.enableGhost === false);
+      const bA = document.getElementById('btnOpenAdvLobby');
+      if (bA) bA.onclick = () => {
+        document.getElementById('advGeminiKey').value = loadStore().geminiKey || '';
+        document.getElementById('advModal').classList.add('open');
+      };
+    }
+
+    function renderGame(room) {
+      const me = getMe(room);
+      const phase = room.meta.phase;
+      const round = room.meta.round || 1;
+      const isNight = phase.startsWith('night');
+      const isQA = phase === 'day_qa';
+      const alive = getAlive(room);
+      const host = isHost(room);
+
+      const phaseNames = {
+        night_lie: '🌙 Đêm · Ghi nhận Thẻ Nói Dối',
+        night_actions: '🌙 Đêm · Hành động bí mật',
+        night_witch: '🧙‍♀️ Đêm · Lượt Phù Thủy',
+        night_revive: '💖 Đêm · Hồi sinh?',
+        night_will: '📜 Đêm · Lập di chúc',
+        day_qa: '❓ Ban Ngày · Phiên Vấn Đáp',
+        day_discuss: '☀️ Ban Ngày · Thảo luận',
+        day_vote: '⚖️ Ban Ngày · Bỏ phiếu treo cổ',
+        day_witch_save: '🧪 Ban Ngày · Phù Thủy tự cứu?',
+        day_revive: '💖 Ban Ngày · Hồi sinh?',
+        day_will: '📜 Ban Ngày · Lập di chúc'
+      };
+
+      const roleInfo = me ? ROLES[me.role] : null;
+      const myCard = (me && me.card) ? SPECIAL_CARDS[me.card] : null;
+      const bannedToday = me && me.bannedCardUntilRound === round;
+
+      const roleCardHtml = me && roleInfo ? `
+        <div class="role-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="badge ${me.alive ? 'green' : 'red'}">${me.alive ? '● Còn sống' : '☠ Đã chết'}</span>
+            <button class="icon-btn" style="padding:3px 8px;font-size:11px;" id="btnToggleRole">${state.showRole ? '🙈 Ẩn bài' : '👁️ Xem bài'}</button>
+          </div>
+          ${state.showRole ? `
+            <div class="role-header">
+              <div class="role-emoji">${roleInfo.emoji}</div>
+              <div>
+                <div class="role-title">${esc(roleInfo.name)}</div>
+                <span class="badge ${me.faction === 'wolf' ? 'red' : me.faction === 'village' ? 'green' : 'amber'}">${esc(roleInfo.factionName)}</span>
+                ${me.frenzyActive ? '<span class="badge red">🔥 Huyết nộ</span>' : ''}
+              </div>
+            </div>
+            <div class="stats-row">
+              <span class="badge">❤️ ${me.lives || 0} mạng</span>
+              ${me.role === 'tien_tri' ? `<span class="badge violet">🔮 ${me.seerCharges || 0} lượt soi</span>` : ''}
+              ${me.role === 'phu_thuy' ? `<span class="badge green">🧪 ${me.savePotions || 0} cứu</span><span class="badge red">☠ ${me.killPotions || 0} giết</span>` : ''}
+              ${me.role === 'bao_ve' ? `<span class="badge cyan">🛡️ che ${me.maxProtect || 1}/đêm</span>` : ''}
+              ${me.lieActiveTomorrow ? '<span class="badge amber">🎭 Đã bật Nói Dối!</span>' : ''}
+            </div>
+            ${myCard ? `
+              <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;">
+                <b>${myCard.emoji} ${esc(myCard.name)}</b>
+                ${me.cardUsed ? '<span class="badge">Đã dùng</span>' : bannedToday ? '<span class="badge red">Bị Di Chúc cấm vòng này</span>' : '<span class="badge amber">Chưa dùng</span>'}
+                <div class="muted" style="margin-top:2px;">${esc(myCard.desc)}</div>
+              </div>
+            ` : ''}
+          ` : `
+            <div class="center muted small" style="padding:10px 0;">Bài bí mật đang ẩn — chạm "Xem bài" khi không ai nhìn màn hình.</div>
+          `}
+        </div>
+      ` : '';
+
+      let centerHtml = '';
+      if (isNight) centerHtml = renderNightArea(room, me);
+      else if (phase === 'day_qa') centerHtml = renderQAArea(room, me);
+      else if (phase === 'day_discuss') centerHtml = renderDiscussArea(room, me);
+      else if (phase === 'day_vote') centerHtml = renderVoteArea(room, me);
+      else if (phase === 'day_witch_save') centerHtml = renderWitchDaySave(room, me);
+      else if (phase === 'day_revive') centerHtml = renderRevivePrompt(room, me, 'day');
+      else if (phase === 'day_will') centerHtml = renderWillPrompt(room, me, 'day');
+
+      const aliveBoard = `
+        <div class="card tight">
+          <div class="sec-label">
+            <span>Người chơi (${alive.length} sống / ${getPlayersArr(room).length})</span>
+            <span>Phòng ${esc(room.meta.code)}</span>
+          </div>
+          <div class="player-grid">
+            ${getPlayersArr(room).map(p => `
+              <div class="p-chip ${p.alive ? '' : 'dead'} ${p.id === state.myId ? 'me' : ''}">
+                <div class="avatar">${p.alive ? esc(p.name.charAt(0).toUpperCase()) : '☠'}</div>
+                <div class="p-info">
+                  <div class="p-name">${esc(p.name)}</div>
+                  <div class="p-sub">${p.alive ? 'Còn sống' : 'Đã chết (ẩn bài)'}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const hostControls = host ? `
+        <div class="card tight" style="border-style:dashed;">
+          <div class="sec-label"><span>Điều khiển chủ phòng (khi kẹt mạng)</span></div>
+          <button class="btn btn-ghost btn-sm" id="btnForceNext">⏭️ Quản trò: Chuyển lượt tiếp theo</button>
+        </div>
+      ` : '';
+
+      return `
+        <div class="phase-banner ${isNight ? 'night' : isQA ? 'qa' : 'day'}">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--muted);">VÒNG ${round}</div>
+            <div style="font-size:14px;font-weight:800;">${phaseNames[phase] || phase}</div>
+          </div>
+          <span class="badge ${isNight ? 'violet' : 'amber'}">${alive.length} sống</span>
+        </div>
+
+        ${roleCardHtml}
+        ${centerHtml}
+        ${aliveBoard}
+        ${hostControls}
+      `;
+    }
+
+    function renderNightArea(room, me) {
+      const phase = room.meta.phase;
+      const alive = getAlive(room);
+      const dead = getDead(room);
+      const night = room.night || {};
+      const myActions = renderMyNightControls(room, me, alive, dead, night);
+
+      // Private AI chat messages
+      const aiMsgsObj = (room.chats && room.chats['ai_' + state.myId]) || {};
+      const aiMsgs = Object.values(aiMsgsObj).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+
+      const aliveWolves = alive.filter(p => p.faction === 'wolf');
+      const showWolfChat = me && me.alive && me.role === 'soi' && aliveWolves.length >= 2;
+      const wolfMsgsObj = (room.chats && room.chats.wolves) || {};
+      const wolfMsgs = Object.values(wolfMsgsObj).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+
+      const chatHtml = `
+        <div class="chat-box mt-2">
+          <div class="chat-head">
+            <span>${state.nightSubTab === 'wolves' && showWolfChat ? '🐺 Kênh thì thầm Bầy Sói' : '🤖 Chat Bí Mật — AI Quản Trò'}</span>
+            ${showWolfChat ? `
+              <div style="display:flex;gap:4px;">
+                <button class="icon-btn" style="padding:3px 8px;font-size:11px;${state.nightSubTab === 'ai' ? 'border-color:var(--violet);' : ''}" id="ntabAI">AI</button>
+                <button class="icon-btn" style="padding:3px 8px;font-size:11px;${state.nightSubTab === 'wolves' ? 'border-color:var(--red);' : ''}" id="ntabWolf">Bầy Sói</button>
+              </div>
+            ` : `<span class="badge violet">1-1 Bí mật</span>`}
+          </div>
+          ${state.nightSubTab === 'wolves' && showWolfChat ? `
+            <div class="chat-msgs" id="wolfMsgs">
+              ${wolfMsgs.length ? wolfMsgs.map(m => `
+                <div class="msg ${m.senderId === state.myId ? 'me' : 'wolf'}">
+                  ${m.senderId !== state.myId ? `<div class="sender">${esc(m.name)}</div>` : ''}
+                  ${esc(m.text)}
+                </div>
+              `).join('') : '<div class="msg sys">Bàn bạc nhanh với đồng đội Sói xem đêm nay cắn ai!</div>'}
+            </div>
+            <div class="chat-input-row">
+              <input id="wolfChatInput" placeholder="Thì thầm với bầy Sói..." />
+              <button style="background:var(--red);" id="btnSendWolf">Gửi</button>
+            </div>
+          ` : `
+            <div class="chat-msgs" id="aiMsgs">
+              ${aiMsgs.map(m => `
+                <div class="msg ${m.from === 'user' ? 'me' : 'ai'}">
+                  ${m.from !== 'user' ? '<div class="sender">AI Quản Trò</div>' : ''}
+                  ${esc(m.text).replace(/\n/g, '<br/>')}
+                </div>
+              `).join('')}
+            </div>
+            <div class="chat-input-row">
+              <input id="aiChatInput" placeholder="Nhắn riêng cho AI (vd: luật, mạng, bỏ qua...)" />
+              <button id="btnSendAI">Gửi</button>
+            </div>
+          `}
+        </div>
+      `;
+
+      return `
+        ${myActions}
+        ${chatHtml}
+      `;
+    }
+
+    function renderMyNightControls(room, me, alive, dead, night) {
+      const phase = room.meta.phase;
+      if (!me || !me.alive) {
+        return `<div class="card tight center muted">☠ Bạn đã bị loại — im lặng theo dõi ván đấu nhé.</div>`;
+      }
+
+      if (phase === 'night_revive') return renderRevivePrompt(room, me, 'night');
+      if (phase === 'night_will') return renderWillPrompt(room, me, 'night');
+
+      if (phase === 'night_lie') {
+        const done = (night.lieDone || {})[me.id];
+        if (needsLiePrompt(room, me) && !done) {
+          return `
+            <div class="card amber">
+              <div class="sec-label"><span>Đêm trước phiên Vấn Đáp</span></div>
+              <div style="font-size:14px;font-weight:700;margin-bottom:8px;">🎭 Bạn đang có Thẻ Nói Dối! Muốn kích hoạt cho ngày mai không?</div>
+              <div class="btn-row">
+                <button class="btn btn-primary btn-sm" id="btnLieYes">Có, dùng Thẻ Nói Dối</button>
+                <button class="btn btn-ghost btn-sm" id="btnLieNo">Để dành sau</button>
+              </div>
+            </div>
+          `;
+        }
+        return `<div class="card tight center muted">🌙 Đang chờ kiểm tra Thẻ Nói Dối bí mật...</div>`;
+      }
+
+      if (phase === 'night_witch') {
+        if (me.role !== 'phu_thuy' || night.witchDone) {
+          return `<div class="card tight center muted">🌙 Mọi người đang nhắm mắt... Chờ Phù Thủy ra tay.</div>`;
+        }
+        const victim = night.witchTarget ? room.players[night.witchTarget] : null;
+        return `
+          <div class="card violet">
+            <div class="sec-label"><span>Lượt Phù Thủy</span></div>
+            <div style="font-size:14px;font-weight:700;margin-bottom:6px;">
+              ${victim ? `Đêm nay Sói đã cắn: <span style="color:#fca5a5;">${esc(victim.name)}</span>${victim.id === me.id ? ' (CHÍNH BẠN!)' : ''}` : 'Đêm nay Sói chưa cắn ai.'}
+            </div>
+            ${me.savePotions > 0 && victim ? `
+              <div class="switch-row">
+                <span>🧪 Dùng 1 bình Cứu cho <b>${esc(victim.name)}</b>? (còn ${me.savePotions})</span>
+                <div class="toggle ${state.selWitchSave ? 'on' : ''}" id="togWitchSave"></div>
+              </div>
+            ` : ''}
+            ${me.killPotions > 0 ? `
+              <div class="small muted mt-2">☠ Chọn 1 người để ném bình Giết (còn ${me.killPotions}, có thể bỏ qua):</div>
+              <div class="pill-grid">
+                ${alive.filter(p => p.id !== me.id).map(p => `
+                  <button class="pill ${state.selWitchKill === p.id ? 'selected' : ''}" data-wkill="${esc(p.id)}">${esc(p.name)}</button>
+                `).join('')}
+              </div>
+            ` : ''}
+            <button class="btn btn-violet btn-sm mt-3" id="btnWitchConfirm">✅ Xác nhận Phù Thủy</button>
+          </div>
+        `;
+      }
+
+      // phase === 'night_actions'
+      const done = (night.actionsDone || {})[me.id];
+      const blocks = [];
+
+      // Optional Thẻ Bảo Hộ ban đêm
+      if (canUseCard(me, room.meta.round) && me.card === 'bao_ho') {
+        blocks.push(`
+          <div class="card amber tight">
+            <div class="sec-label"><span>🔰 Thẻ Bảo Hộ (dùng 1 lần)</span></div>
+            <div class="small muted">Chọn 1 người bảo vệ khỏi chết đêm nay:</div>
+            <div class="pill-grid">
+              ${alive.map(p => `<button class="pill" data-cardprot="${esc(p.id)}">${esc(p.name)}</button>`).join('')}
+            </div>
+          </div>
+        `);
+      }
+
+      // Optional Thẻ Soi Lén người đã chết
+      if (canUseCard(me, room.meta.round) && me.card === 'soi_len' && dead.length > 0) {
+        blocks.push(`
+          <div class="card amber tight">
+            <div class="sec-label"><span>👁️ Thẻ Soi Lén người đã chết</span></div>
+            <div class="pill-grid">
+              ${dead.map(p => `<button class="pill" data-peek="${esc(p.id)}">${esc(p.name)}</button>`).join('')}
+            </div>
+          </div>
+        `);
+      }
+
+      if (done) {
+        blocks.unshift(`<div class="card green tight center">✅ Bạn đã khóa xong hành động đêm nay! Trong lúc chờ, có thể trò chuyện với AI bên dưới.</div>`);
+        return blocks.join('');
+      }
+
+      if (me.role === 'soi') {
+        const currentVote = (night.wolfVotes || {})[me.id];
+        blocks.unshift(`
+          <div class="card red">
+            <div class="sec-label"><span>🐺 Lượt Bầy Sói — Chọn nạn nhân</span></div>
+            <div class="pill-grid">
+              ${alive.filter(p => p.id !== me.id).map(p => `
+                <button class="pill ${currentVote === p.id ? 'selected' : ''}" data-wolf="${esc(p.id)}">${esc(p.name)}${p.faction === 'wolf' ? ' 🐺' : ''}</button>
+              `).join('')}
+            </div>
+          </div>
+        `);
+      } else if (me.role === 'tien_tri' && (me.seerCharges || 0) > 0) {
+        blocks.unshift(`
+          <div class="card violet">
+            <div class="sec-label"><span>🔮 Tiên Tri — Soi 1 người (còn ${me.seerCharges} lượt)</span></div>
+            <div class="pill-grid">
+              ${alive.filter(p => p.id !== me.id).map(p => `
+                <button class="pill" data-seer="${esc(p.id)}">${esc(p.name)}</button>
+              `).join('')}
+            </div>
+            <button class="btn btn-ghost btn-sm mt-2" id="btnSkipNight">Bỏ qua đêm nay</button>
+          </div>
+        `);
+      } else if (me.role === 'bao_ve') {
+        const maxP = me.maxProtect || 1;
+        blocks.unshift(`
+          <div class="card green">
+            <div class="sec-label"><span>🛡️ Bảo Vệ — Chọn tối đa ${maxP} người</span></div>
+            <div class="pill-grid">
+              ${alive.map(p => `
+                <button class="pill ${state.selProtect.includes(p.id) ? 'selected' : ''}" data-prot="${esc(p.id)}">${esc(p.name)}${p.id === me.id ? ' (Mình)' : ''}</button>
+              `).join('')}
+            </div>
+            <button class="btn btn-green btn-sm mt-2" id="btnProtConfirm">🛡️ Xác nhận bảo vệ (${state.selProtect.length}/${maxP})</button>
+          </div>
+        `);
+      } else if (me.role === 'muc_su') {
+        blocks.unshift(`
+          <div class="card violet">
+            <div class="sec-label"><span>✝️ Mục Sư — Chọn 2 người kiểm tra cùng phe</span></div>
+            <div class="pill-grid">
+              ${alive.map(p => `
+                <button class="pill ${state.selPriest.includes(p.id) ? 'selected' : ''}" data-priest="${esc(p.id)}">${esc(p.name)}</button>
+              `).join('')}
+            </div>
+            <button class="btn btn-violet btn-sm mt-2" id="btnPriestConfirm" ${state.selPriest.length !== 2 ? 'disabled' : ''}>Kiểm tra (${state.selPriest.length}/2)</button>
+          </div>
+        `);
+      } else {
+        blocks.unshift(`<div class="card tight center muted">😴 Đêm nay vai <b>${esc(ROLES[me.role]?.name)}</b> không có thao tác bắt buộc. Bạn có thể chat hỏi AI bên dưới trong khi chờ trời sáng!</div>`);
+      }
+      return blocks.join('');
+    }
+
+    function renderRevivePrompt(room, me, ctx) {
+      const targetId = ctx === 'night' ? room.night?.pendingRevive : room.day?.pendingRevive;
+      if (!me || me.id !== targetId) {
+        return `<div class="card tight center muted">⏳ Đang chờ 1 người chơi quyết định...</div>`;
+      }
+      return `
+        <div class="card amber">
+          <div style="font-size:15px;font-weight:800;margin-bottom:6px;">💖 Bạn sắp bị loại!</div>
+          <p class="subtitle mb-2">Dùng <b>Thẻ Hồi Sinh</b> ngay để sống lại (chỉ 1 lần)?</p>
+          <div class="btn-row">
+            <button class="btn btn-green btn-sm" id="btnRevYes">Dùng Hồi Sinh!</button>
+            <button class="btn btn-ghost btn-sm" id="btnRevNo">Chấp nhận chết</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWillPrompt(room, me, ctx) {
+      const targetId = ctx === 'night' ? room.night?.pendingWill : room.day?.pendingWill;
+      if (!me || me.id !== targetId) {
+        return `<div class="card tight center muted">⏳ Đang chờ di chúc bí mật...</div>`;
+      }
+      const alive = getAlive(room);
+      return `
+        <div class="card red">
+          <div style="font-size:15px;font-weight:800;margin-bottom:6px;">📜 Lập Thẻ Di Chúc</div>
+          <p class="subtitle mb-2">Chọn 1 người bị <b>cấm dùng Thẻ Chức Năng</b> ở lượt kế tiếp:</p>
+          <div class="pill-grid">
+            ${alive.map(p => `<button class="pill danger" data-will="${esc(p.id)}">${esc(p.name)}</button>`).join('')}
+          </div>
+          <button class="btn btn-ghost btn-sm mt-2" id="btnWillSkip">Bỏ qua</button>
+        </div>
+      `;
+    }
+
+    function renderWitchDaySave(room, me) {
+      if (!me || me.id !== room.day?.pendingWitchDaySave) {
+        return `<div class="card tight center muted">⚖️ Đang kiểm tra kết quả treo cổ...</div>`;
+      }
+      return `
+        <div class="card violet">
+          <div style="font-size:15px;font-weight:800;margin-bottom:6px;">🧪 Phù Thủy Tự Cứu?</div>
+          <p class="subtitle mb-2">Cả làng vừa bầu treo cổ bạn! Bạn còn <b>${me.savePotions} bình Cứu</b>. Tự cứu ngay chứ?</p>
+          <div class="btn-row">
+            <button class="btn btn-green btn-sm" id="btnWDSYes">Có, tự cứu mình!</button>
+            <button class="btn btn-ghost btn-sm" id="btnWDSNo">Không cứu</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQAArea(room, me) {
+      const day = room.day || {};
+      const myQ = me ? (day.qaQuestions || {})[me.id] : null;
+      const myAns = me ? (day.qaAnswers || {})[me.id] : null;
+      const alive = getAlive(room);
+      const ans = day.qaAnswers || {};
+
+      return `
+        <div class="card amber tight">
+          <div style="font-size:13px;font-weight:700;">${esc(day.announcement || '')}</div>
+        </div>
+
+        <div class="card violet">
+          <div class="sec-label"><span>❓ Phiên Vấn Đáp (chỉ trả lời Có / Không)</span></div>
+          ${me && me.alive ? (
+            myAns ? `
+              <div class="badge green">✅ Bạn đã trả lời: ${esc(myAns)}</div>
+            ` : `
+              ${me.lieActiveTomorrow ? '<div class="badge amber mb-2">🎭 Bạn đang BẬT Thẻ Nói Dối — được phép nói dối!</div>' : ''}
+              <div style="font-size:15px;font-weight:800;line-height:1.45;margin-bottom:10px;">“${esc(myQ || '')}”</div>
+              <div class="btn-row">
+                <button class="btn btn-green btn-sm" id="btnQAYes">CÓ</button>
+                <button class="btn btn-red btn-sm" id="btnQANo">KHÔNG</button>
+              </div>
+              ${canUseCard(me, room.meta.round) && me.card === 'mien_van_dap' ? `
+                <button class="btn btn-ghost btn-sm mt-2" id="btnQASkipCard">🤐 Dùng Thẻ Miễn Vấn Đáp</button>
+              ` : ''}
+              ${canUseCard(me, room.meta.round) && me.card === 'chuyen_huong' ? `
+                <div class="small muted mt-2">↪️ Dùng Thẻ Chuyển Hướng đẩy sang cho:</div>
+                <div class="pill-grid">
+                  ${alive.filter(p => p.id !== me.id).map(p => `<button class="pill" data-redir="${esc(p.id)}">${esc(p.name)}</button>`).join('')}
+                </div>
+              ` : ''}
+            `
+          ) : '<div class="muted small">Bạn đang theo dõi phiên Vấn Đáp.</div>'}
+
+          ${me && canUseCard(me, room.meta.round) && me.card === 'ep_su_that' ? `
+            <div class="divider"></div>
+            <div class="small" style="font-weight:700;margin-bottom:4px;">⚖️ Dùng Thẻ Ép Sự Thật (kiểm tra & hủy Thẻ Nói Dối):</div>
+            <div class="pill-grid">
+              ${alive.filter(p => p.id !== me.id).map(p => `<button class="pill danger" data-truth="${esc(p.id)}">${esc(p.name)}</button>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="card tight">
+          <div class="sec-label"><span>Câu trả lời của làng (${Object.keys(ans).length}/${alive.length})</span></div>
+          ${alive.map(p => `
+            <div class="switch-row" style="font-size:12.5px;">
+              <div><b>${esc(p.name)}</b>: <span class="muted">${esc((day.qaQuestions || {})[p.id] || '')}</span></div>
+              <span class="badge ${ans[p.id] ? 'cyan' : ''}">${esc(ans[p.id] || 'Chờ...')}</span>
+            </div>
+          `).join('')}
+        </div>
+        ${renderDayChatBox(room)}
+      `;
+    }
+
+    function renderDiscussArea(room, me) {
+      const day = room.day || {};
+      const host = isHost(room);
+      const alive = getAlive(room);
+      return `
+        <div class="card amber tight">
+          <div style="font-size:13.5px;font-weight:700;">${esc(day.announcement || '')}</div>
+        </div>
+        <div class="card tight center">
+          <div class="sec-label" style="justify-content:center;">Thời gian thảo luận còn lại</div>
+          <div class="timer" id="dayTimer">--:--</div>
+          ${host ? `<button class="btn btn-primary btn-sm mt-2" id="btnGoVote">⚖️ Chuyển sang Bỏ phiếu ngay</button>` : ''}
+        </div>
+        ${me && canUseCard(me, room.meta.round) && me.card === 'bao_ho' ? `
+          <div class="card amber tight">
+            <div class="sec-label"><span>🔰 Thẻ Bảo Hộ hôm nay</span></div>
+            <div class="pill-grid">
+              ${alive.map(p => `<button class="pill" data-cardprotday="${esc(p.id)}">${esc(p.name)}</button>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+        ${renderDayChatBox(room)}
+      `;
+    }
+
+    function renderVoteArea(room, me) {
+      const alive = getAlive(room);
+      const votes = (room.day && room.day.votes) || {};
+      const { tally, threshold } = tallyVotes(room);
+      const myVote = me ? votes[me.id] : null;
+
+      return `
+        <div class="card red">
+          <div class="sec-label">
+            <span>⚖️ Bỏ phiếu treo cổ</span>
+            <span class="badge amber">Cần ≥ ${threshold} phiếu</span>
+          </div>
+          ${me && me.alive ? (
+            myVote ? `<div class="badge green mb-2">✅ Bạn đã bầu: ${myVote === 'skip' ? 'Bỏ qua' : esc(room.players[myVote]?.name)}</div>` : `
+              ${canUseCard(me, room.meta.round) && me.card === 'phieu_doi' ? `
+                <div class="switch-row" style="padding-top:0;">
+                  <span>✌️ Dùng <b>Thẻ Phiếu Đôi</b> (tính 2 phiếu)?</span>
+                  <div class="toggle ${state.selDoubleVote ? 'on' : ''}" id="togDouble"></div>
+                </div>
+              ` : ''}
+              <div class="pill-grid">
+                ${alive.filter(p => p.id !== me.id).map(p => `
+                  <button class="pill danger" data-vote="${esc(p.id)}">${esc(p.name)}</button>
+                `).join('')}
+                <button class="pill" data-vote="skip">🙅 Bỏ qua</button>
+              </div>
+            `
+          ) : '<div class="muted small">Bạn không thể bỏ phiếu.</div>'}
+
+          <div class="divider"></div>
+          <div class="sec-label"><span>Tiến độ (${Object.keys(votes).length}/${alive.length} đã bầu)</span></div>
+          ${alive.map(p => {
+            const c = tally[p.id] || 0;
+            const pct = Math.min(100, Math.round((c / Math.max(1, threshold)) * 100));
+            return `
+              <div style="margin-bottom:8px;">
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;">
+                  <b>${esc(p.name)}</b><span>${c} phiếu</span>
+                </div>
+                <div class="vote-bar"><div class="vote-fill" style="width:${pct}%"></div></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        ${renderDayChatBox(room)}
+      `;
+    }
+
+    function renderDayChatBox(room) {
+      const msgsObj = (room.chats && room.chats.day) || {};
+      const msgs = Object.values(msgsObj).sort((a, b) => (a.ts || 0) - (b.ts || 0)).slice(-60);
+      return `
+        <div class="chat-box">
+          <div class="chat-head"><span>💬 Thảo luận làng</span><span class="badge">Mọi người</span></div>
+          <div class="chat-msgs" id="dayMsgs">
+            ${msgs.map(m => m.sys ? `<div class="msg sys">${esc(m.text)}</div>` : `
+              <div class="msg ${m.senderId === state.myId ? 'me' : 'other'}">
+                ${m.senderId !== state.myId ? `<div class="sender">${esc(m.name)}</div>` : ''}
+                ${esc(m.text)}
+              </div>
+            `).join('')}
+          </div>
+          <div class="chat-input-row">
+            <input id="dayChatInput" placeholder="Gõ trao đổi với cả làng..." />
+            <button style="background:var(--amber);color:#0b0d14;" id="btnSendDay">Gửi</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEnded(room) {
+      const players = getPlayersArr(room);
+      const host = isHost(room);
+      return `
+        <div class="card amber center" style="padding:24px 16px;">
+          <div style="font-size:48px;margin-bottom:6px;">🏆</div>
+          <h2 class="title">Ván đấu kết thúc!</h2>
+          <p style="font-size:15px;font-weight:700;color:#fde68a;margin:6px 0 0;">${esc(room.meta.winnerText || '')}</p>
+        </div>
+
+        <div class="card tight">
+          <div class="sec-label"><span>Lật bài toàn bộ người chơi</span></div>
+          ${players.map(p => {
+            const r = ROLES[p.role] || { emoji: '?', name: p.role, factionName: '' };
+            return `
+              <div class="switch-row">
+                <div>
+                  <b>${esc(p.name)}</b> ${p.alive ? '<span class="badge green">Sống</span>' : '<span class="badge red">Chết</span>'}
+                  <div class="small muted">${p.card ? `${SPECIAL_CARDS[p.card].emoji} ${SPECIAL_CARDS[p.card].name}` : ''}</div>
+                </div>
+                <span class="badge">${r.emoji} ${esc(r.name)}</span>
+              </div>
+            `;
+          }).join('')}
+          ${host ? `<button class="btn btn-primary mt-3" id="btnPlayAgain">🔄 Chơi ván mới (về phòng chờ)</button>` : `<div class="center muted small mt-3">Chờ chủ phòng mở ván mới...</div>`}
+        </div>
+      `;
+    }
+
+    function bindEndedEvents() {
+      const b = document.getElementById('btnPlayAgain');
+      if (b) b.onclick = restartToLobby;
+    }
+
+    function bindGameEvents(room) {
+      const btnT = document.getElementById('btnToggleRole');
+      if (btnT) btnT.onclick = () => { state.showRole = !state.showRole; render(); };
+
+      const btnF = document.getElementById('btnForceNext');
+      if (btnF) btnF.onclick = hostForceAdvance;
+
+      // Night subtabs
+      const nA = document.getElementById('ntabAI');
+      const nW = document.getElementById('ntabWolf');
+      if (nA) nA.onclick = () => { state.nightSubTab = 'ai'; render(); };
+      if (nW) nW.onclick = () => { state.nightSubTab = 'wolves'; render(); };
+
+      // Chats
+      const sAI = document.getElementById('btnSendAI');
+      const iAI = document.getElementById('aiChatInput');
+      if (sAI) sAI.onclick = handleSendAIChat;
+      if (iAI) iAI.onkeydown = (e) => { if (e.key === 'Enter') handleSendAIChat(); };
+
+      const sD = document.getElementById('btnSendDay');
+      const iD = document.getElementById('dayChatInput');
+      if (sD) sD.onclick = handleSendDayChat;
+      if (iD) iD.onkeydown = (e) => { if (e.key === 'Enter') handleSendDayChat(); };
+
+      const sW = document.getElementById('btnSendWolf');
+      const iW = document.getElementById('wolfChatInput');
+      if (sW) sW.onclick = handleSendWolfChat;
+      if (iW) iW.onkeydown = (e) => { if (e.key === 'Enter') handleSendWolfChat(); };
+
+      // Lie card
+      const lY = document.getElementById('btnLieYes');
+      const lN = document.getElementById('btnLieNo');
+      if (lY) lY.onclick = () => submitLieChoice(true);
+      if (lN) lN.onclick = () => submitLieChoice(false);
+
+      // Night action picks
+      document.querySelectorAll('[data-wolf]').forEach(b => b.onclick = () => submitWolfVote(b.dataset.wolf));
+      document.querySelectorAll('[data-seer]').forEach(b => b.onclick = () => submitSeerCheck(b.dataset.seer));
+      document.querySelectorAll('[data-cardprot]').forEach(b => b.onclick = () => submitCardProtectNight(b.dataset.cardprot));
+      document.querySelectorAll('[data-cardprotday]').forEach(b => b.onclick = () => submitCardProtectDay(b.dataset.cardprotday));
+      document.querySelectorAll('[data-peek]').forEach(b => b.onclick = () => submitPeekDead(b.dataset.peek));
+
+      const skipN = document.getElementById('btnSkipNight');
+      if (skipN) skipN.onclick = submitSkipNightAction;
+
+      document.querySelectorAll('[data-prot]').forEach(b => b.onclick = () => {
+        const me = getMe(room); const maxP = (me && me.maxProtect) || 1;
+        const id = b.dataset.prot;
+        if (state.selProtect.includes(id)) state.selProtect = state.selProtect.filter(x => x !== id);
+        else if (state.selProtect.length < maxP) state.selProtect.push(id);
+        else { state.selProtect.shift(); state.selProtect.push(id); }
+        render();
+      });
+      const protOk = document.getElementById('btnProtConfirm');
+      if (protOk) protOk.onclick = () => submitProtectTargets(state.selProtect);
+
+      document.querySelectorAll('[data-priest]').forEach(b => b.onclick = () => {
+        const id = b.dataset.priest;
+        if (state.selPriest.includes(id)) state.selPriest = state.selPriest.filter(x => x !== id);
+        else if (state.selPriest.length < 2) state.selPriest.push(id);
+        else { state.selPriest.shift(); state.selPriest.push(id); }
+        render();
+      });
+      const prOk = document.getElementById('btnPriestConfirm');
+      if (prOk) prOk.onclick = () => submitPriestCheck(state.selPriest[0], state.selPriest[1]);
+
+      // Witch night
+      const tWS = document.getElementById('togWitchSave');
+      if (tWS) tWS.onclick = () => { state.selWitchSave = !state.selWitchSave; render(); };
+      document.querySelectorAll('[data-wkill]').forEach(b => b.onclick = () => {
+        state.selWitchKill = state.selWitchKill === b.dataset.wkill ? null : b.dataset.wkill;
+        render();
+      });
+      const wOk = document.getElementById('btnWitchConfirm');
+      if (wOk) wOk.onclick = () => {
+        const sv = !!state.selWitchSave; state.selWitchSave = false;
+        submitWitchAction(sv, state.selWitchKill);
+      };
+
+      // Revive / Will / Witch Day Save
+      const rY = document.getElementById('btnRevYes');
+      const rN = document.getElementById('btnRevNo');
+      const ctx = room.meta.phase.startsWith('night') ? 'night' : 'day';
+      if (rY) rY.onclick = () => submitReviveChoice(true, ctx);
+      if (rN) rN.onclick = () => submitReviveChoice(false, ctx);
+      document.querySelectorAll('[data-will]').forEach(b => b.onclick = () => submitWillTarget(b.dataset.will, ctx));
+      const wSk = document.getElementById('btnWillSkip');
+      if (wSk) wSk.onclick = () => submitWillTarget(null, ctx);
+      const wdY = document.getElementById('btnWDSYes');
+      const wdN = document.getElementById('btnWDSNo');
+      if (wdY) wdY.onclick = () => submitWitchDaySave(true);
+      if (wdN) wdN.onclick = () => submitWitchDaySave(false);
+
+      // Q&A
+      const qY = document.getElementById('btnQAYes');
+      const qN = document.getElementById('btnQANo');
+      const qSk = document.getElementById('btnQASkipCard');
+      if (qY) qY.onclick = () => submitQAAnswer('Có');
+      if (qN) qN.onclick = () => submitQAAnswer('Không');
+      if (qSk) qSk.onclick = useSkipQA;
+      document.querySelectorAll('[data-redir]').forEach(b => b.onclick = () => useRedirectQA(b.dataset.redir));
+      document.querySelectorAll('[data-truth]').forEach(b => b.onclick = () => useTruthCard(b.dataset.truth));
+
+      // Discuss & Vote
+      const goV = document.getElementById('btnGoVote');
+      if (goV) goV.onclick = startVotingPhase;
+      const tDbl = document.getElementById('togDouble');
+      if (tDbl) tDbl.onclick = () => { state.selDoubleVote = !state.selDoubleVote; render(); };
+      document.querySelectorAll('[data-vote]').forEach(b => b.onclick = () => submitDayVote(b.dataset.vote, state.selDoubleVote));
+
+      // Update live countdown timer
+      clearInterval(state.dayTick);
+      if (room.meta.phase === 'day_discuss') {
+        const updateTimer = () => {
+          const el = document.getElementById('dayTimer');
+          if (!el || !state.room) return;
+          const end = state.room.day?.timerEnd || 0;
+          const left = Math.max(0, Math.floor((end - Date.now()) / 1000));
+          const m = String(Math.floor(left / 60)).padStart(2, '0');
+          const s = String(left % 60).padStart(2, '0');
+          el.textContent = `${m}:${s}`;
+          if (left === 0 && isHost(state.room) && state.room.meta.phase === 'day_discuss') {
+            startVotingPhase();
+          }
+        };
+        updateTimer();
+        state.dayTick = setInterval(updateTimer, 1000);
+      }
+    }
+
+    // =========================================================================
+    // 12. MODALS (LUẬT CHƠI & CÀI ĐẶT AI NÂNG CAO)
+    // =========================================================================
+    function renderRulesBody(tab) {
+      const box = document.getElementById('rulesBody');
+      if (tab === 'roles') {
+        box.innerHTML = Object.values(ROLES).map(r => `
+          <div class="rule-item"><b>${r.emoji} ${esc(r.name)}</b> <span class="badge">${esc(r.factionName)}</span><br/>${esc(r.desc)}</div>
+        `).join('');
+      } else if (tab === 'cards') {
+        box.innerHTML = Object.values(SPECIAL_CARDS).map(c => `
+          <div class="rule-item"><b>${c.emoji} ${esc(c.name)}</b><br/>${esc(c.desc)}</div>
+        `).join('');
+      } else {
+        box.innerHTML = QUESTION_CARDS.map((q, i) => `
+          <div class="rule-item"><b>${i + 1}.</b> “${esc(q)}”</div>
+        `).join('');
+      }
+    }
+
+    document.getElementById('btnRules').onclick = () => {
+      renderRulesBody('roles');
+      document.getElementById('rulesModal').classList.add('open');
+    };
+    document.getElementById('closeRules').onclick = () => document.getElementById('rulesModal').classList.remove('open');
+    document.getElementById('rulesTabs').onclick = (e) => {
+      const btn = e.target.closest('.tab');
+      if (!btn) return;
+      document.querySelectorAll('#rulesTabs .tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      renderRulesBody(btn.dataset.rtab);
+    };
+
+    document.getElementById('closeAdv').onclick = () => document.getElementById('advModal').classList.remove('open');
+    document.getElementById('saveAdvKey').onclick = () => {
+      saveStore({ geminiKey: document.getElementById('advGeminiKey').value.trim() });
+      showToast('Đã lưu key cục bộ trên trình duyệt này!');
+      document.getElementById('advModal').classList.remove('open');
+    };
+    document.getElementById('clearAdvKey').onclick = () => {
+      saveStore({ geminiKey: '' });
+      document.getElementById('advGeminiKey').value = '';
+      showToast('Đã xóa API key.');
+    };
+
+    document.getElementById('btnLeave').onclick = () => {
+      if (confirm('Rời khỏi phòng hiện tại? (Có thể vào lại bằng nút Quay lại phòng)')) leaveRoom();
+    };
+    document.getElementById('btnSound').onclick = () => {
+      state.soundOn = !state.soundOn;
+      saveStore({ soundOn: state.soundOn });
+      document.getElementById('btnSound').textContent = state.soundOn ? '🔔' : '🔕';
+      showToast(state.soundOn ? 'Đã bật chuông/rung' : 'Đã tắt chuông/rung');
+    };
+    document.getElementById('btnSound').textContent = state.soundOn ? '🔔' : '🔕';
+
+    // Close modal on backdrop tap
+    document.querySelectorAll('.overlay').forEach(ov => {
+      ov.onclick = (e) => { if (e.target === ov) ov.classList.remove('open'); };
+    });
+
+    // Boot
+    render();
+  })();
+  </script>
+</body>
+</html>
